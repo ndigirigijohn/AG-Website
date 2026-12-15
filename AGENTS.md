@@ -10,7 +10,7 @@ The public website for Apple Graphics: five fast pages with WhatsApp quote butto
 - **TypeScript 6** with `astro check` for typechecking (`astro check` doesn't support TypeScript 7 yet; move up when it does), **Biome** for lint and format, **pnpm 12**.
 - **Stylesheets are never inlined** (`build.inlineStylesheets: 'never'`), so the strict Content Security Policy holds.
 - **Packaging:** a small Docker image holding the built pages and Caddy to serve them. It runs alongside AG Hub on the same setup.
-- **CI** on GitHub Actions: typecheck, lint and build on every push. A merge to `main` deploys to staging, and a version tag deploys to live.
+- **CI** on GitHub Actions: typecheck, lint and build on every push. A merge to `main` deploys to staging, and a version tag deploys to live after a manual approval.
 
 How to install, run, test and build is added here once the project is scaffolded.
 
@@ -23,5 +23,5 @@ How to install, run, test and build is added here once the project is scaffolded
 - Keep the Content Security Policy strict: no third-party scripts, and no inline scripts unless the policy explicitly allows them. Link to WhatsApp and maps rather than embedding them.
 - User-facing text is plain British English, warm and direct. It never mentions the tools used to build it.
 - Never put secrets, keys or customer data in code, commits or logs. Use `.env` files, which are ignored.
-- Don't commit or push unless the task says so. Commit messages never credit an AI agent or tool (no co-author lines or "generated with" footers).
+- Don't commit or push unless the task says so. Commit messages carry no tool attribution (no co-author lines or "generated with" footers).
 - Finish with a short report: what changed, which files, how you checked it, and anything left open.
