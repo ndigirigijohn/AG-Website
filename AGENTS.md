@@ -7,7 +7,8 @@ The public website for Apple Graphics: five fast pages with WhatsApp quote butto
 - **Astro 7** building static pages. No client-side JavaScript unless a page truly needs it.
 - **Tailwind CSS 4,** using the same design settings as AG Hub (theme variables, no raw values).
 - **Images** through Astro's image pipeline: resized and compressed at build time.
-- **TypeScript 7** and `astro check` for typechecking, **Biome** for lint and format, **pnpm 12**.
+- **TypeScript 6** with `astro check` for typechecking (`astro check` doesn't support TypeScript 7 yet; move up when it does), **Biome** for lint and format, **pnpm 12**.
+- **Stylesheets are never inlined** (`build.inlineStylesheets: 'never'`), so the strict Content Security Policy holds.
 - **Packaging:** a small Docker image holding the built pages and Caddy to serve them. It runs alongside AG Hub on the same setup.
 - **CI** on GitHub Actions: typecheck, lint and build on every push. A merge to `main` deploys to staging, and a version tag deploys to live.
 
