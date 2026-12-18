@@ -32,7 +32,7 @@ const [toRight] = inTurn(["M31.2 0C31.2 92 358.8 48 358.8 140"]);
     <ol>
       {steps.map(({ photo, text }, i) => (
         <li>
-          <Photo code={photo} class="photo" />
+          <Photo code={photo} sizes="(min-width: 64rem) 19vw, 62vw" class="photo" />
           <div class="step">
             <b aria-hidden="true">{i + 1}</b>
             <p>{text}</p>
@@ -127,8 +127,8 @@ const [toRight] = inTurn(["M31.2 0C31.2 92 358.8 48 358.8 140"]);
     }
     ol {
       display: grid;
-      grid-template-columns: repeat(4, 17%);
-      column-gap: 7%;
+      grid-template-columns: repeat(4, 19%);
+      column-gap: 5%;
       padding-left: 5%;
     }
     li {

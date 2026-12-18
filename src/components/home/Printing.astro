@@ -5,23 +5,26 @@ import Photo from "./Photo.astro";
 import ThreadLine from "./ThreadLine.astro";
 
 /*
-  The badge, drawn around 0 0: each part with how wide its stitches are. The last part is a
-  ball, so its stitches are longest in the middle. The thread leaves from the tip.
+  The badge, drawn around 0 0: the crest in the photos. The outline is stitched across its
+  line, the chevron straight up and down. The thread leaves from the tip.
 */
-const badge: [d: string, width: number, ball?: boolean][] = [
-  [
-    "M-74 -98C-50 -97 -26 -104 0 -116C26 -104 50 -97 74 -98C87 -98 94 -92 94 -78C95 -8 76 74 0 122C-76 74 -95 -8 -94 -78C-94 -92 -87 -98 -72 -98",
-    17,
-  ],
-  ["M-60 26L0 -20L60 26", 16],
-  ["M-40 58L0 27L40 58", 16],
-  ["M-21 -55L21 -55", 42, true],
-];
+const outline =
+  "M-74 -98C-50 -97 -26 -104 0 -116C26 -104 50 -97 74 -98C87 -98 94 -92 94 -78C95 -8 76 74 0 122C-76 74 -95 -8 -94 -78C-94 -92 -87 -98 -72 -98";
+const chevron = { half: 66, peak: -34, slope: 0.82, height: 40 };
 
-/** A dot in the middle of a level line: with a round end, it's the ball. */
-const middle = (d: string) => {
-  const [from = 0, y = 0, to = 0] = (d.match(/-?[\d.]+/g) ?? []).map(Number);
-  return `M${(from + to) / 2} ${y}h0`;
+/** The chevron's faint mark: a shape, not a line. */
+const chevronMark = (() => {
+  const { half, peak, slope, height } = chevron;
+  const foot = peak + half * slope;
+  return `M${-half} ${foot}L0 ${peak}L${half} ${foot}L${half} ${foot + height}L0 ${peak + height}L${-half} ${foot + height}`;
+})();
+/** Its stitches, from left to right. */
+const chevronStitches = (gap: number) => {
+  const { half, peak, slope, height } = chevron;
+  return Array.from({ length: Math.floor((2 * half) / gap) + 1 }, (_, i) => {
+    const x = i * gap - half;
+    return `${i ? "L" : "M"}${x} ${peak + Math.abs(x) * slope + (i % 2) * height}`;
+  }).join("");
 };
 
 const pieces = [
@@ -53,10 +56,7 @@ const pieces = [
       return `${Math.round((Number(n) * size + (even ? x : y)) * 10) / 10}`;
     });
   };
-  const marks = badge.map(([d, wide, ball]) => ({ d: place(d), wide: wide * size, ball }));
-  const stitched = marks.map(({ d, wide, ball }) =>
-    satin(d, (t) => (ball ? 2 * wide * Math.sqrt(t * (1 - t)) : wide), 1.7 * size),
-  );
+  const stitched = [satin(place(outline), 17 * size, 1.7 * size), place(chevronStitches(1.7))];
   // Between two parts the thread runs along the back of the cloth, so only its stitches show.
   const thread = inTurn([
     start(startOf(stitched[0] as string)),
@@ -66,7 +66,7 @@ const pieces = [
   return {
     name,
     viewBox: `0 0 ${width} ${height}`,
-    marks,
+    marks: { outline: place(outline), width: 17 * size, chevron: place(chevronMark) },
     stitches: thread.slice(1, -1),
     plain: [thread[0], thread.at(-1)],
     stitch: 1.8 * size,
@@ -77,21 +77,27 @@ const pieces = [
 <section class="printing">
   {pieces.map(({ name, viewBox, marks, stitches, plain, stitch }) => (
     <svg {viewBox} class:list={["thread thread-shape", name]} aria-hidden="true">
-      {marks.map(({ d, wide, ball }) => (
-        <path d={ball ? middle(d) : d} class:list={["mark", { ball }]} stroke-width={wide} />
-      ))}
+      <path d={marks.outline} class="mark" stroke-width={marks.width}></path>
+      <path d={marks.chevron} class="mark filled"></path>
       {plain.map((dash) => <path {...dash} class="draw" />)}
       <g stroke-width={stitch}>{stitches.map((dash) => <path {...dash} class="draw" />)}</g>
     </svg>
   ))}
-  <div class="words">
-    <h2>Printing and embroidery</h2>
-    <p>We put your logo on clothes, flasks, banners and stickers.</p>
-    <a href="/services#printing" class="link">See what we print</a>
+  <div class="first">
+    <div class="words">
+      <h2>Printing and embroidery</h2>
+      <p>We put your logo on clothes, flasks, banners and stickers.</p>
+      <a href="/services#printing" class="link">See what we print and embroider</a>
+    </div>
+    <Photo code="H1" sizes="(min-width: 64rem) 31vw, 82vw" class="crest" />
+    <ThreadLine class="beside lg:hidden" d="M92 0C92 12 89 18 89 34C89 60 90 62 80 72S61.600 88 61.600 100" />
+    <ThreadLine class="beside max-lg:hidden" d="M22.917 0V100" />
   </div>
-  <Photo code="P1" class="banner" />
-  <ThreadLine class="beside lg:hidden" d="M92 0C92 14 89 20 89 32S92 50 92 62V100" />
-  <ThreadLine class="beside max-lg:hidden" d="M22.917 0C22.917 50 2.500 30 2.500 100" />
+  <div class="second">
+    <ThreadLine class="after lg:hidden" d="M61.600 0C61.600 9 92 4 92 30V100" />
+    <ThreadLine class="after max-lg:hidden" d="M22.917 0C22.917 70 2.500 25 2.500 100" />
+    <Photo code="P1" sizes="(min-width: 64rem) 66vw, 178vw" class="banner" />
+  </div>
 </section>
 
 <style>
@@ -110,8 +116,9 @@ const pieces = [
     stroke-linecap: butt;
     stroke-linejoin: miter;
   }
-  .ball {
-    stroke-linecap: round;
+  .filled {
+    fill: var(--color-sunken);
+    stroke: none;
   }
   g {
     stroke-linejoin: miter;
@@ -123,17 +130,30 @@ const pieces = [
     font-size: var(--text-menu);
     line-height: 1;
   }
-  .banner {
+  .first,
+  .second {
     position: relative;
+  }
+  .crest {
     z-index: 1;
-    margin-top: 3.5rem;
-    height: 112vw;
+    width: 82%;
+    margin-top: 3rem;
+    aspect-ratio: 4 / 5;
+  }
+  .second {
+    padding-top: 4.5rem;
+  }
+  .banner {
+    z-index: 1;
+    height: 100vw;
+  }
+  .beside,
+  .after {
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
   .beside {
-    top: var(--badge);
-    left: 0;
-    width: 100%;
-    height: calc(100% - var(--badge));
     --from: var(--after);
   }
 
@@ -155,9 +175,26 @@ const pieces = [
     .words h2 {
       font-size: clamp(4.25rem, 7.4vw, 9rem);
     }
-    .banner {
+    .beside {
+      top: var(--badge);
+      height: calc(100% - var(--badge));
+    }
+    /* The photo's own thread leaves its bottom edge where the red thread does. */
+    .crest {
+      width: 30.49%;
       margin-top: 0;
-      height: 40vw;
+    }
+    .second {
+      height: 10vw;
+      padding: 0;
+    }
+    .banner {
+      position: absolute;
+      right: 0;
+      bottom: 4vw;
+      width: 65.5%;
+      height: auto;
+      aspect-ratio: 16 / 9;
     }
   }
 </style>

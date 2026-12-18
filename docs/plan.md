@@ -68,6 +68,8 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
   - **It never runs behind text** people need to read. It may go behind photos, and shows between them.
   - **Two kinds of piece:** the loops, the stitches and the apple are fixed shapes, drawn along their length. The plain lines between them stretch, and are uncovered from the top down.
   - **The apple** is the logo's own shape, uncovered along its lines, so the finished one is exactly the logo.
+  - **The badge** is the crest in the photos, so one customer's order runs through the page: stitched by the thread, then on the dust coats and the sweater. It isn't the Apple Graphics logo.
+  - **The embroidery photo (H1) joins the thread:** the red thread in the photo leaves its bottom edge, and the page's thread carries on from that point. A new photo needs the point measured again (`Printing.astro`).
   - **Sections 5 to 7 are calm** on purpose, so the apple stands out.
 
 ### Wording
@@ -108,10 +110,10 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 | 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the yarn. The buttons show without scrolling. | Type on the left across half the screen, the yarn coming down the right |
 | 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | The knitting across the full width, then the photo off the left edge, then the words | Photo off the left edge, the knitting and words right |
 | 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | Photo off the right edge with a curved cut, stitched along it, then the words | Photo off the right edge with a curved cut, stitched along it, words left |
-| 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, then the scale jump: the banner fills the screen | The badge left, words right, then the banner across the full width |
+| 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, the embroidery photo off the left edge, then the scale jump: the banner fills the screen | The badge left, words right. Below, the embroidery photo off the left edge and the banner, much larger, off the right |
 | 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
 | 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
-| 7 | **Our work** | *See more* | Three photos, offset left and right | Three photos at different sizes and heights |
+| 7 | **Our work** | *See more of our work* | Three photos, offset left and right | Three photos at different sizes and heights |
 | 8 | **Red panel** | **What do you need made?** | The apple draws above the buttons | The apple draws beside them |
 
 Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, an embroidered badge in 4, a plain line from 5 to 7, the apple in 8.
@@ -222,7 +224,7 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 
 | Code | Photo | Used in | Shape |
 |---|---|---|---|
-| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Link preview, and perhaps Home, Printing and embroidery | 4:5, with space to crop to 16:9 |
+| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Home, Printing and embroidery; link preview | 4:5, with space to crop to 16:9 |
 | **K1** | Knitted loops very close, with a cone of yarn behind | Home, Knitting | 4:5 |
 | **S1** | A seam being sewn on heavy cotton, the needle and a hand | Home, Tailoring | 4:5 |
 | **P1** | A wide banner coming off the large-format printer | Home, Printing | 16:9 |
@@ -292,8 +294,10 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
 | 2026-12-18 | The business is "in Nairobi, with a workshop in Ruiru, OJ" | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. Contact and the footer name the workshop on its own |
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
-| 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 may go beside the badge in section 4 instead |
+| 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 is in section 4 instead |
 | 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
+| 2026-12-18 | On Home, the embroidery photo sits beside the banner, instead of the banner running the full width | Embroidery is half of that section and had no photo. The thread runs out of the photo into the page, the whole printer shows, and the banner stays sharp on large screens |
+| 2026-12-18 | The stitched badge is the crest in the photos | The same crest then runs from the thread to the finished coats and sweater |
 | 2026-12-18 | On Services, one WhatsApp link per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
 | 2026-12-18 | Payment methods stay off the site | People here expect M-Pesa, so saying it tells them nothing. The paybill number comes from the owners with the agreed price |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |

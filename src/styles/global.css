@@ -177,6 +177,20 @@
     pointer-events: none;
   }
 
+  /* A photo fills its box, whatever shape the box is. */
+  .photo-box {
+    position: relative;
+    overflow: clip;
+    background: var(--color-line);
+  }
+  .photo-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   /* Links in text. The line is always there, so nobody has to hover to find them. */
   .link {
     text-decoration: underline;

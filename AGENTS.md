@@ -37,9 +37,9 @@ SITE_URL=https://… pnpm build:live   # the only build search engines may list
 - `src/components`: the header and menu, the red panel (`Closing.astro`), the Call and WhatsApp pair (`Contact.astro`), the phone's contact bar, the opening of an inner page, the yarn and the logo. `logo-paths.ts` is the logo's drawing.
 - `src/components/home`: Home's sections, each with its own length of the red thread.
 - `src/styles/thread.css`: how the thread is drawn on scroll, and the rules for joining its pieces. Read it before moving or adding one. `src/lib/thread.ts` works out the loops and stitches.
-- `src/styles/theme.css`: every colour, type size and timing. `global.css`: fonts, buttons and links.
+- `src/styles/theme.css`: every colour, type size and timing. `global.css`: fonts, buttons, links and photo boxes.
 - `src/lib/live-check.ts`: what stops a live build.
-- `src/assets/photos`: photos, named as in docs/plan.md, section 6.
+- `src/assets/photos`: photos, named as in docs/plan.md, section 6. `components/home/Photo.astro` shows one by its code, in the right size for the screen.
 - `deploy/headers.json`: the security rules every host must send.
 
 A component that takes a `class` from a page also has to pass on the rest of its props (`{...rest}`), or the page's styles don't reach it.
