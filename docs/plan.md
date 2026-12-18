@@ -1,0 +1,279 @@
+# Apple Graphics website: plan
+
+What the website is for, and how it looks and works. Where it stands is in [tracker.md](tracker.md). The stack and the coding rules are in [AGENTS.md](../AGENTS.md).
+
+This document holds the key wording only. The full text lives in the pages themselves.
+
+---
+
+## 1. Goal and audience
+
+**A visitor trusts Apple Graphics enough to call or send a WhatsApp message.** Everything on the site serves one of two things: trust, or getting in touch.
+
+Many customers will simply call and get every answer from a person, so the site doesn't try to answer everything. Anything that could confuse someone or slow them down is left out.
+
+| Who | What they usually need | What they want to see |
+|---|---|---|
+| **Companies** (first) | Workwear, branded clothing and banners, often in bulk, all year | Real work, a clear process, a quick answer |
+| **Schools** | Sweaters and uniforms, around term dates | Quality up close, the right colours |
+| **Individuals** | One or a few pieces | That small orders are welcome |
+
+**What sets Apple Graphics apart:** knitting, tailoring and printing, all done in house, for small orders and bulk.
+
+**How people arrive:** mostly on a phone, often from a link shared on WhatsApp, later from Google. The link preview is therefore the first impression, and any page may be the first one seen.
+
+**How we know it works:** every WhatsApp message says it came from the website, so those can be counted. Calls can't be, unless we ask callers how they found us. Google Search Console shows what people searched for. There are no tracking scripts.
+
+## 2. The idea: one thread
+
+**From yarn to your logo, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
+
+**From the current brand, we take:**
+- the logo's single drawn line, which becomes the thread
+- the catalogue's flowing background lines, as very faint yarn
+- its photos cut with a sweeping curve
+- its bold Poppins headings
+- its full red panel, used once per page
+
+We leave out the orange labels, green boxes, icon lists and crowded grids.
+
+**If the brand changes,** the idea stays. Its parts are kept apart so that little has to be redone:
+
+| Change | What's redone |
+|---|---|
+| Logo | The logo files, browser icon, link preview image and the thread's last drawing. If the new logo can't be drawn as a line, the thread runs into the button instead. |
+| Brand colour | One colour setting, and any photo where the red thread shows |
+| Name | One setting for the wording, plus the domain, link previews and Google listing. Best settled before launch. |
+
+For the same reason, the Apple Graphics logo stays out of the main photos.
+
+## 3. Look and feel
+
+**The feel:** you can almost touch the cloth. Calm surfaces, very large type, close-up texture, and one thing moving.
+
+- **Family:** the same design settings as AG Hub: warm off-white, near-black ink, Poppins for headings, Inter for text. The website is bolder: larger type, larger photos, one red panel.
+- **Red** is kept for the logo, the thread and the closing panel. Buttons are ink on light surfaces, and white on the red panel. Text on the red panel is white, and passes the contrast standard only narrowly, so it's never small or thin.
+- **Texture:** photos carry it. Close-ups fill the width. No drop shadows or decorative shapes to imitate it.
+- **Layout:** built like a magazine, not a template.
+  - Photos run off one edge, on alternate sides, and some are cut with a sweeping curve.
+  - Headings are large enough to be part of the picture.
+  - Scale jumps on purpose, from a single stitch to a full banner.
+  - No rows of matching cards, icon lists, sliders or stock badges.
+- **Space:** one idea per screen on a phone.
+- **Motion:** only the thread moves, tied to the scroll. Buttons respond to a press. Nothing fades or flies in.
+  - Browsers that can't draw it on scroll, and people who ask for less motion, see it finished.
+- **The thread in practice:** each section draws its own length of thread, and the lengths meet at fixed points on the section edges. Sections can then change height, or move, without breaking it. It never runs behind text people need to read. The loops and stitches are fixed shapes joined by plain lines that stretch, so nothing looks distorted. The seam is uncovered by a mask, because a dashed line can't draw itself.
+
+### Wording
+
+"We" is Apple Graphics speaking. **It should sound like someone at the counter, not like an advert.**
+
+**The test:** read it aloud. If you wouldn't say it to a customer on the phone, rewrite it.
+
+- Name the thing: "school sweaters", not "apparel solutions".
+- Plain headings: "Knitting", "Our workshop", "Contact". One good line for the whole site is enough, and Home's opening has it.
+- Give a fact or say nothing: "Stitches four pieces at a time", not "precision you can trust".
+- Leave out:
+  - one-word sentences used for drama
+  - "not just this, but that"
+  - neat groups of three, where two or four is the truth
+  - clever endings that sum up what was just said
+  - words like *seamless, elevate, crafted, passion, quality you can trust, look no further*
+- No long dashes or exclamation marks.
+- No claims we can't show: no customer counts, years or awards, unless they're true and confirmed.
+
+## 4. Pages
+
+### On every page
+
+- **Top:** the logo on the left. On a computer, the page links and the phone number. On a phone, a Menu button that opens the five pages in large type.
+- **Contact bar (phone):** a slim bar with **Call** and **WhatsApp**, the same size, within reach of the thumb. It appears after the page's opening and leaves when the red panel arrives, so the same buttons never show twice. It's on every page except Contact. It stays inside the part of the page between the two, which needs no script.
+- **Red panel:** closes the page with one question, the two buttons and the thread's last drawing.
+- **Footer:** number, location, hours and page links. Part of the red panel.
+
+### Home
+
+**Its job:** say what we do in five seconds, prove it, and start the conversation.
+
+| # | Section | Wording | Phone | Computer |
+|---|---|---|---|---|
+| 1 | **Opening** | **From yarn to your logo, under one roof.** / We knit, sew, embroider and print in our own workshop: uniforms, branded wear, banners and stickers. One shirt or the whole company. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
+| 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | Photo edge to edge, the word set large across its lower edge | Photo off the left edge, words right |
+| 3 | **Tailoring** | Dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
+| 4 | **Printing** | We put your logo on clothes, flasks, banners and stickers. | The scale jump: the banner fills the screen | The banner spans the full width |
+| 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. / You can pay by M-Pesa. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
+| 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
+| 7 | **Our work** | *See more* | Three photos, offset left and right | Three photos at different sizes and heights |
+| 8 | **Red panel** | **What do you need made?** | The apple draws above the buttons | The apple draws beside them |
+
+Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, embroidery in 4, a plain line from 5 to 7, the apple in 8.
+
+**Customers we serve** goes between 6 and 7 once there are names we have permission to show. Until then the section isn't there at all.
+
+### Services: "What we make"
+
+**Its job:** let someone find their item and ask for a price in two taps.
+
+- **Opening:** **What we make** / Tap an item to ask for a price on WhatsApp, or call us.
+- **Jump links:** Knitting, Tailoring, Printing. They stay at the top while scrolling.
+- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. A tap opens WhatsApp with that item filled in. Two across on a phone, four on a computer.
+- **At the end of each group:** *Need something else? Ask us.*
+
+| Group | Items |
+|---|---|
+| **Knitting** | School sweaters, design sweaters, marvins, leg warmers, knitted skirts and dresses |
+| **Tailoring** | Dust coats, overalls, raincoats, shirts, skirts, trousers |
+| **Printing: clothes and gifts** | **Branded T-shirts and polos** (DTF print or embroidery), **embroidered logos** (on uniforms and workwear), **branded flasks and notebooks** (UV print) |
+| **Printing: large** | Banners, stickers, window graphics |
+
+Items are named the way people ask for them. The method is small print.
+
+**Prices:** "The price depends on how many you need, the material and the branding." No prices on the site.
+
+### Our work
+
+**Its job:** proof.
+
+- A staggered gallery of real work, with photos at their natural shapes: one or two across on a phone, three on a computer.
+- Sorted under Knitting, Tailoring and Printing. A filter can follow once there are about fifteen photos.
+- Each photo has a short, factual caption: "School sweater with embroidered badge".
+- Each has *Ask for one like this*, which opens WhatsApp with that photo's own name filled in.
+- It opens with at least six good photos. Six strong ones beat twenty ordinary ones.
+
+### About: "Our workshop"
+
+**Its job:** show there's a real workshop with real people.
+
+- **Opening:** **Our workshop** and a wide photo of the floor.
+- **How we started:** a few lines from the owners, in their own words.
+- **One team:** "We do all the work ourselves, so you deal with one team."
+- **The machines:** a portrait of each, with one plain line.
+  - Knitting machine: sweaters, marvins and leg warmers.
+  - Sewing machines: dust coats, overalls, shirts and the rest of our tailoring.
+  - Embroidery machine: stitches four pieces at a time.
+  - DTF printer: full-colour prints for clothes.
+  - UV printer: prints on flasks, notebooks and other hard items.
+  - Large-format printer: banners, stickers and window graphics.
+- The catalogue's mission, vision and values aren't repeated. The page shows them instead.
+
+### Contact
+
+**Its job:** reach us, or find us, in one tap.
+
+- **Opening:** **Contact us** and the phone number, very large; a tap calls it.
+- WhatsApp, with a general message.
+- Location with a photo of the entrance, so it's easy to spot, and *Open in Google Maps* (a link, not an embedded map).
+- Opening hours.
+- *Download our catalogue,* with the file size.
+
+### Page not found
+
+**We can't find that page.** / *Go to Home*
+
+## 5. Calls and messages
+
+**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where a tap on an item opens WhatsApp, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
+
+A WhatsApp button opens with the message started. It's kept to a line or two, so people send it as it is; the details come out in the chat.
+
+| Where | Message |
+|---|---|
+| **Knitting and tailoring items** | Hi, I saw your website. I'd like a quote for **school sweaters**.<br>Quantity:<br>Colours: |
+| **Printing: clothes and gifts** | Hi, I saw your website. I'd like a quote for **branded T-shirts and polos**.<br>Quantity: |
+| **Printing: large** | Hi, I saw your website. I'd like a quote for **a banner**.<br>Size:<br>Quantity: |
+| **Companies** | Hi, I saw your website. I'd like a quote for **our company**.<br>We need: |
+| **Schools** | Hi, I saw your website. I'd like a quote for **our school**.<br>We need: |
+| **Individuals, the opening, the contact bar and the red panel** | Hi, I saw your website. I'd like a quote.<br>I need: |
+| **Our work** | Hi, I saw **the maroon school sweater** on your website. I'd like something similar.<br>Quantity: |
+| **Contact** | Hi, I saw your website and I have a question. |
+
+The number, hours, location and business name each live in one place in the code, marked confirmed or not.
+
+## 6. Photos
+
+Photos decide how good this site looks. Sample photos hold the layout while the real ones are taken.
+
+**What goes live:**
+- **Our work, About and Contact: real photos only.** These pages say "we made this" and "this is our workshop".
+- **Home and Services:** real photos are the aim. Illustrative ones may stay for a time if the owners agree.
+
+Each photo is marked sample or real in one list. A live build stops if a sample is left on Our work, About or Contact, or if any business detail is unconfirmed.
+
+**How to shoot:**
+- A good phone is enough. Clean the lens, and don't use the zoom or flash.
+- Daylight from a window or door, from the side, so texture shows.
+- Get close: fill the frame with the cloth.
+- Clear the background. Keep other companies' logos out unless they've agreed.
+- Keep the Apple Graphics logo out, except where the photo is about it.
+- Hands at work are better than posed faces. Ask before photographing anyone, and no children.
+- Take each one upright and sideways.
+
+**Must have for launch (14):** W1–W6, A1–A7 and C1.
+
+**File names** are the code and what's in the photo, such as `h1-embroidered-school-sweater.jpg`. Search engines read them.
+
+| Code | Photo | Used in | Shape |
+|---|---|---|---|
+| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Home opening, link preview | 4:5, with space to crop to 16:9 |
+| **K1** | Knitted loops very close, with a cone of yarn behind | Home, Knitting | 4:5 |
+| **S1** | A seam being sewn on heavy cotton, the needle and a hand | Home, Tailoring | 4:5 |
+| **P1** | A wide banner coming off the large-format printer | Home, Printing | 16:9 |
+| **O1** | Cloth samples, a tape measure and a phone on the cutting table | Ordering, step 1 | 4:5 |
+| **O2** | A phone showing a dust coat mock-up with a crest, held in one hand | Ordering, step 2 | 4:5 |
+| **O3** | The dust coat being sewn | Ordering, step 3 | 4:5 |
+| **O4** | Finished dust coats, folded, the crest showing on top | Ordering, step 4 | 4:5 |
+| **V1–V5** | Knitting swatches: school sweater rib, patterned sweater, marvin, leg warmer, knitted skirt | Services | 1:1 |
+| **V6–V11** | Tailoring swatches, each a telling detail: dust coat pocket, overall zip, raincoat seam, shirt buttons, skirt pleats, trouser pocket | Services | 1:1 |
+| **V12–V14** | An embroidered logo on a uniform, a branded T-shirt, a branded flask | Services | 1:1 |
+| **V15–V17** | Banner corner, stickers, window graphic | Services | 1:1 |
+| **W1–W3** | Finished work, one per group: a knitted sweater, a dust coat, a banner in place | Our work, Home | Mixed |
+| **W4–W9** | Finished work, two more per group | Our work | Mixed |
+| **A1** | The floor, wide, with people working | About | 16:9 |
+| **A2–A7** | The knitting, sewing, embroidery, DTF, UV and large-format machines, each at work | About | 4:5 |
+| **C1** | The entrance from the street | Contact | 3:2 |
+
+Home needs eleven: H1, K1, S1, P1, O1–O4 and W1–W3.
+
+## 7. Quality bar
+
+- **Speed, on a mid-range phone on mobile data:** the opening shows in under 2.5 seconds, the first screen loads under 300 KB, and all of Home stays under 1 MB. Photos below the first screen load as they're needed.
+- **No JavaScript** unless something can't be done without it. Every page works without it.
+- **Accessible:** readable contrast, tap targets of at least 48px, every photo described, everything reachable by keyboard, and reduced motion respected.
+- **Works on** current Android and iPhone browsers and on computers, from 360px wide.
+- **Search:** built in from the first session: a clear title and description per page, plain words people search for, a sitemap, the business details in a form Google reads, and Search Console. The owners set up the Google Business Profile and link it here. What happens when is in [tracker.md](tracker.md).
+- **Link previews:** every page has a title, one line and a photo that look right in a WhatsApp chat.
+- **Previews stay out of Google** until launch.
+
+Starting titles, settled in the first session:
+
+| Page | Title |
+|---|---|
+| Home | Apple Graphics: uniforms, branding and printing in [town] |
+| Services | What we make: school sweaters, workwear, embroidery, banners |
+| Our work | Our work: uniforms, branded wear and banners |
+| About | About us: our workshop and machines |
+| Contact | Contact Apple Graphics: WhatsApp, call, find us |
+
+## 8. Open points and limits
+
+The sessions, progress and placeholders are in [tracker.md](tracker.md).
+
+**Left off the site for now,** because they'd raise questions better answered on a call: deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
+
+**The catalogue:** correct "name resistance" to "flame resistance" in the Industrial Uniform section, to match its products page. It then claims flame-resistant wear, so it counts as unconfirmed until the owners say the claim is right, when they approve the wording. If it isn't, the claim comes out of both places. Use the compressed copy (under 3 MB) for the download. Its cover says 2026.
+
+**Not included** (quoted separately): an online shop or payments, customer logins or order tracking, a price calculator, an editing panel, a blog, other languages, links to AG Hub.
+
+## 9. Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-18 | Companies first, then schools, then individuals | Companies place most bulk orders and buy all year |
+| 2026-12-18 | One red thread as the site's idea | It tells the in-house story, and grows out of the existing logo |
+| 2026-12-18 | The opening photo shows a customer-style crest, not the apple | "Your logo" is the point, and a logo change then doesn't touch the photo |
+| 2026-12-18 | Large print has its own part of Services, and the Printing section on Home shows a banner | Banners and stickers are part of the offer, and need different details in a quote |
+| 2026-12-18 | Call and WhatsApp get equal weight, with short messages and no forms | Many customers prefer to call and get every answer from a person |
+| 2026-12-18 | Leave out anything that could confuse or slow people down (section 8) | The site's job is to start the conversation, not replace it |
+| 2026-12-18 | Plain headings and wording a person would say aloud (section 3) | Slogans make a real workshop sound like any other website |
+| 2026-12-18 | Real photos only on Our work, About and Contact | Those pages are claims about real work and a real place |
+| 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |

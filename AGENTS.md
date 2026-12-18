@@ -1,6 +1,8 @@
 # Apple Graphics website
 
-The public website for Apple Graphics: five fast pages with WhatsApp quote buttons.
+The public website for Apple Graphics: five fast pages with call and WhatsApp buttons.
+
+What each page does, how it looks and its key wording are in [docs/plan.md](docs/plan.md), and progress is in [docs/tracker.md](docs/tracker.md). Read the parts your task touches.
 
 ## Stack
 
@@ -21,7 +23,7 @@ How to install, run, test and build is added here once the project is scaffolded
 - Prefer the simplest thing that works. Don't add dependencies or change the structure unless the task says so.
 - Keep pages fast and light: small images, little JavaScript.
 - Keep the Content Security Policy strict: no third-party scripts, and no inline scripts unless the policy explicitly allows them. Link to WhatsApp and maps rather than embedding them.
-- User-facing text is plain British English, warm and direct. It never mentions the tools used to build it.
+- User-facing text is plain British English, warm and direct. It should sound like a person at the counter, not an advert (docs/plan.md, section 3). It never mentions the tools used to build it.
 - Never put secrets, keys or customer data in code, commits or logs. Use `.env` files, which are ignored.
 - Don't commit or push unless the task says so. Commit messages carry no tool attribution (no co-author lines or "generated with" footers).
 - Finish with a short report: what changed, which files, how you checked it, and anything left open.
