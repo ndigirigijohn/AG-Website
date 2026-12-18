@@ -3,7 +3,7 @@
   Titles start with what people search for. Previews start with the name, because
   in a WhatsApp chat people want to know who it is.
 */
-import { name, phoneText, town } from "./business.ts";
+import { name, phoneText, place, town, workshop } from "./business.ts";
 
 export interface Page {
   path: string;
@@ -20,7 +20,7 @@ export const pages = {
     label: "Home",
     title: `Uniforms, embroidery and printing in ${town} | ${name}`,
     previewTitle: `${name}: uniforms, embroidery and printing in ${town}`,
-    description: `We knit, sew, embroider and print in our own workshop in ${town}: school sweaters, staff uniforms, branded T-shirts, banners and stickers. One piece or bulk.`,
+    description: `We knit, sew, embroider and print in our own workshop in ${town}: school sweaters, staff uniforms, branded T-shirts, banners and stickers. A few items or bulk.`,
   },
   services: {
     path: "/services",
@@ -39,16 +39,16 @@ export const pages = {
   about: {
     path: "/about",
     label: "About",
-    title: `Our workshop and machines in ${town} | ${name}`,
+    title: `Our workshop and machines in ${workshop.town}, ${town} | ${name}`,
     previewTitle: `${name}: our workshop`,
-    description: `Knitting, sewing, embroidery and printing machines under one roof in ${town}. We do all the work ourselves, so you deal with one team.`,
+    description: `Knitting, sewing, embroidery and printing machines under one roof in ${place}. We do all the work ourselves, so you deal with one team.`,
   },
   contact: {
     path: "/contact",
     label: "Contact",
-    title: `Contact ${name}, ${town}: call or WhatsApp`,
+    title: `Contact ${name} in ${workshop.town}, ${town}: call or WhatsApp`,
     previewTitle: `Contact ${name}`,
-    description: `Call or WhatsApp ${name} in ${town} on ${phoneText} for uniforms, embroidery and printing.`,
+    description: `Call or WhatsApp ${name} on ${phoneText} for uniforms, embroidery and printing. Our workshop is in ${place}.`,
   },
 } satisfies Record<string, Page>;
 

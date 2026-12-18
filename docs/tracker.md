@@ -42,7 +42,7 @@ The Google Business Profile is set up by the owners. For local searches it can m
 | Detail | For now | Needed by |
 |---|---|---|
 | Phone and WhatsApp number | +254 721 767044 (from the catalogue) | Session 6 |
-| Location | Nairobi | Session 6 |
+| Location | Nairobi in general, Ruiru near OJ for directions. The exact building and a map pin are still needed. | Session 6 |
 | Opening hours | Monday to Saturday, 8am to 6pm | Session 6 |
 | How we started | Sample text | Session 6 |
 | Customers we may name | Section left out | Any time |

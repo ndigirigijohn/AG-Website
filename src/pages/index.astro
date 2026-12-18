@@ -9,10 +9,10 @@ import Page from "../layouts/Page.astro";
 <Page page={pages.home}>
   <section class="home">
     <div class="wrap words">
-      <h1>From yarn to your logo, under one roof.</h1>
+      <h1>From yarn to <span>finished uniform,</span> <span>under one roof.</span></h1>
       <p>
         We knit, sew, embroider and print in our own workshop in {town}: uniforms, branded wear,
-        banners and stickers. One shirt or the whole company.
+        banners and stickers. Order a few items or in bulk.
       </p>
       <Contact class="buttons" />
     </div>
@@ -26,6 +26,11 @@ import Page from "../layouts/Page.astro";
     font-size: var(--text-headline);
     line-height: var(--text-headline--line-height);
     margin-left: -0.04em;
+  }
+  /* Each part keeps to its own line, so it breaks where you'd pause. */
+  h1 span {
+    display: block;
+    white-space: nowrap;
   }
   p {
     margin-top: 1.5rem;
@@ -57,7 +62,6 @@ import Page from "../layouts/Page.astro";
       z-index: 1;
     }
     h1 {
-      max-width: 7.6em;
       /* The height counts too, so the buttons show on a laptop without scrolling. */
       font-size: clamp(4.5rem, min(7.5vw, 13svh), 10rem);
     }

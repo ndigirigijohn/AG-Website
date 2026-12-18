@@ -1,7 +1,7 @@
 ---
 import Contact from "../components/Contact.astro";
 import Yarn from "../components/Yarn.astro";
-import { hours, phoneLink, phoneText, town } from "../data/business.ts";
+import { directions, hours, phoneLink, phoneText } from "../data/business.ts";
 import { askQuestion } from "../data/messages.ts";
 import { pages } from "../data/pages.ts";
 import Page from "../layouts/Page.astro";
@@ -21,7 +21,7 @@ import Page from "../layouts/Page.astro";
           </div>
           <div>
             <dt>Find us</dt>
-            <dd>{town}</dd>
+            <dd>{directions}</dd>
           </div>
         </dl>
       </div>
