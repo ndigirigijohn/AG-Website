@@ -256,7 +256,7 @@ Addresses and titles, settled in the first session. Titles start with what peopl
 | Services | `/services` | School sweaters, workwear, T-shirts, banners \| Apple Graphics |
 | Our work | `/our-work` | Our work: uniforms, branding, banners \| Apple Graphics |
 | About | `/about` | Our workshop and machines in Ruiru, [town] \| Apple Graphics |
-| Contact | `/contact` | Contact Apple Graphics in Ruiru, [town]: call or WhatsApp |
+| Contact | `/contact` | Contact Apple Graphics, [town]: call or WhatsApp |
 
 ## 8. Open points and limits
 
@@ -284,6 +284,6 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Staff uniforms lead Tailoring | They're popular, and companies are the first audience |
 | 2026-12-18 | Services stays one page, with a heading and an address per group | Every service is covered. A page of its own for each would rank better in search, and can be added later, quoted separately |
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
-| 2026-12-18 | "Nairobi" where the site introduces the business, "Ruiru, near OJ" where someone would travel or look it up | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. The footer and About say "Ruiru, just outside Nairobi", so the two always agree |
+| 2026-12-18 | The business is "in Nairobi, with a workshop in Ruiru, OJ" | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. Contact and the footer name the workshop on its own |
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |

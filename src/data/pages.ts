@@ -41,14 +41,14 @@ export const pages = {
     label: "About",
     title: `Our workshop and machines in ${workshop.town}, ${town} | ${name}`,
     previewTitle: `${name}: our workshop`,
-    description: `Knitting, sewing, embroidery and printing machines under one roof in ${place}. We do all the work ourselves, so you deal with one team.`,
+    description: `Knitting, sewing, embroidery and printing machines under one roof. We're in ${place}, and we do all the work ourselves.`,
   },
   contact: {
     path: "/contact",
     label: "Contact",
-    title: `Contact ${name} in ${workshop.town}, ${town}: call or WhatsApp`,
+    title: `Contact ${name}, ${town}: call or WhatsApp`,
     previewTitle: `Contact ${name}`,
-    description: `Call or WhatsApp ${name} on ${phoneText} for uniforms, embroidery and printing. Our workshop is in ${place}.`,
+    description: `Call or WhatsApp ${name} on ${phoneText} for uniforms, embroidery and printing. We're in ${place}.`,
   },
 } satisfies Record<string, Page>;
 

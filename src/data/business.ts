@@ -14,10 +14,10 @@ export const business = {
   /** With the country code, digits only: calls, WhatsApp and the data Google reads. */
   phone: { value: "254721767044", confirmed: false },
   whatsapp: { value: "254721767044", confirmed: false },
-  /** Where the site says the business is: titles, previews and the opening of Home. */
+  /** Where the business is. */
   town: { value: "Nairobi", confirmed: false },
   /** Where the workshop is, for anyone coming to it, and for maps. */
-  workshop: { value: { town: "Ruiru", landmark: "near OJ" }, confirmed: false },
+  workshop: { value: { town: "Ruiru", area: "OJ" }, confirmed: false },
   hours: {
     value: {
       text: "Monday to Saturday, 8am to 6pm",
@@ -33,14 +33,14 @@ export const name = business.name.value;
 export const tagline = business.tagline.value;
 export const town = business.town.value;
 export const workshop = business.workshop.value;
-/** In a sentence: "in Ruiru, just outside Nairobi". */
-export const place = `${workshop.town}, just outside ${town}`;
-/** On its own, for someone on the way: "Ruiru, near OJ". */
-export const directions = `${workshop.town}, ${workshop.landmark}`;
+/** For someone on the way: "Ruiru, OJ". */
+export const directions = `${workshop.town}, ${workshop.area}`;
+/** In a sentence: "in Nairobi, with a workshop in Ruiru, OJ". */
+export const place = `${town}, with a workshop in ${directions}`;
 export const hours = business.hours.value;
 
 /** One sentence that says who, what and where. It's in the footer of every page. */
-export const summary = `${name} is a uniform and printing workshop in ${place}. We knit, sew, embroider and print everything ourselves.`;
+export const summary = `${name} is a uniform and printing business in ${place}. We knit, sew, embroider and print everything ourselves.`;
 
 /** The way people in Kenya read and dial a number: 0721 767 044. */
 export const phoneText = `0${business.phone.value.slice(3)}`.replace(
