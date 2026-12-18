@@ -9,7 +9,7 @@ export interface Group {
   /** Also its address on the page: /services#knitting */
   id: string;
   title: string;
-  /** On its button: "WhatsApp us about knitting". */
+  /** On its link: "WhatsApp us about knitting". */
   about: string;
   /** In its message: "I'd like a quote for knitwear". */
   quote: string;

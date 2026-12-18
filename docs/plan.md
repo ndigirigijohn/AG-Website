@@ -125,7 +125,7 @@ Each of sections 2 to 4 links to its part of Services. The thread runs through a
 - **Opening:** **What we make** / Find what you need, then WhatsApp us or call for a price.
 - **Jump links:** Knitting, Tailoring, Printing, Banners. They stay at the top while scrolling.
 - **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. Two across on a phone, four on a computer.
-- **One button per group:** *WhatsApp us about knitting*. The items themselves aren't links, so nobody leaves the site while they're still looking.
+- **One link per group:** *WhatsApp us about knitting*, underlined like the links on Home. Black buttons are kept for the main Call and WhatsApp pair. The items themselves aren't links, so nobody leaves the site while they're still looking.
 
 | Group | Items |
 |---|---|
@@ -180,7 +180,7 @@ Each group has its own address, such as `/services#knitting`, so a link or a sea
 
 ## 5. Calls and messages
 
-**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where one button opens WhatsApp for a group or a photo, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
+**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where a link opens WhatsApp for a group or a photo, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
 
 A WhatsApp button opens with the message started. It's kept to a line or two, so people send it as it is; the details come out in the chat.
 
@@ -294,6 +294,6 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
 | 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 may go beside the badge in section 4 instead |
 | 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
-| 2026-12-18 | On Services, one WhatsApp button per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
+| 2026-12-18 | On Services, one WhatsApp link per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
 | 2026-12-18 | Payment methods stay off the site | People here expect M-Pesa, so saying it tells them nothing. The paybill number comes from the owners with the agreed price |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |
