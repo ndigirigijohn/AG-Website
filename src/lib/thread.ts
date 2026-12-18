@@ -123,11 +123,9 @@ export function knitCrossings(f: Fabric, rows: number[], stitches: number) {
   );
 }
 
-/** Satin stitch: a tight zigzag along a path. `width` can change along it, from 0 to 1. */
-export function satin(d: string, width: (along: number) => number, gap: number) {
+/** Satin stitch: a tight zigzag along a path. */
+export function satin(d: string, width: number, gap: number) {
   const points = walk(d);
-  const total = length(d);
-  let before = 0;
   let along = 0;
   let side = 1;
   let out = "";
@@ -137,14 +135,13 @@ export function satin(d: string, width: (along: number) => number, gap: number) 
     if (!size) continue;
     for (; along <= size; along += gap) {
       const t = along / size;
-      const off = (side * width((before + along) / total)) / 2 / size;
+      const off = (side * width) / 2 / size;
       const x = a[0] + (b[0] - a[0]) * t - (b[1] - a[1]) * off;
       const y = a[1] + (b[1] - a[1]) * t + (b[0] - a[0]) * off;
       out += `${out ? "L" : "M"}${at([x, y])}`;
       side = -side;
     }
     along -= size;
-    before += size;
   }
   return out;
 }

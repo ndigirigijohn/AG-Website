@@ -53,7 +53,9 @@ const pieces = [
         </svg>
       </>
     ))}
-    <Photo code="S1" class="photo" />
+    <div class="cut">
+      <Photo code="S1" sizes="(min-width: 64rem) 54vw, 107vw" class="photo" />
+    </div>
   </div>
   <div class="words">
     <h2>Tailoring</h2>
@@ -74,9 +76,18 @@ const pieces = [
     position: relative;
     height: var(--cloth);
   }
-  .photo {
+  .cut {
     height: 100%;
     clip-path: url("#cut-0");
+  }
+  /* From the furthest point of the cut to the edge of the page. */
+  .photo {
+    height: 100%;
+    margin-left: 17.9%;
+  }
+  /* The needle stays in view: what's cut off is at the right. */
+  .photo :global(img) {
+    object-position: left;
   }
   .thread-shape {
     z-index: 1;
@@ -107,8 +118,11 @@ const pieces = [
       --after: 0vh;
       padding-bottom: 0;
     }
-    .photo {
+    .cut {
       clip-path: url("#cut-1");
+    }
+    .photo {
+      margin-left: 46.8%;
     }
     .stitches {
       stroke-dasharray: 20 13;
