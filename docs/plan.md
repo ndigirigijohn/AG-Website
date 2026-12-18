@@ -26,7 +26,7 @@ Many customers will simply call and get every answer from a person, so the site 
 
 ## 2. The idea: one thread
 
-**From yarn to your logo, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
+**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
 
 **From the current brand, we take:**
 - the logo's single drawn line, which becomes the thread
@@ -86,10 +86,12 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 ### On every page
 
-- **Top:** the logo on the left. On a computer, the page links and the phone number. On a phone, a Menu button that opens the five pages in large type.
+- **Top:** the apple on the left, with "Apple Graphics" in Poppins and "Knitters & Printers" under it; the full logo, in white, is in the red panel. On a computer, the page links and the phone number, kept in view while scrolling, with a short length of red thread under the current page. On a phone, a Menu button that opens the five pages in large type.
 - **Contact bar (phone):** a slim bar with **Call** and **WhatsApp**, the same size, within reach of the thumb. It appears after the page's opening and leaves when the red panel arrives, so the same buttons never show twice. It's on every page except Contact. It stays inside the part of the page between the two, which needs no script.
 - **Red panel:** closes the page with one question, the two buttons and the thread's last drawing.
-- **Footer:** number, location, hours and page links. Part of the red panel.
+  - On a phone the apple is above the question; on a computer it's beside it, running off the edge. Its top edge is the catalogue's sweeping curve.
+  - Contact leaves out the question and the buttons, because the page itself is those.
+- **Footer:** the full logo, one sentence saying who we are and where, number, location, hours and page links. Part of the red panel.
 
 ### Home
 
@@ -97,9 +99,9 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 | # | Section | Wording | Phone | Computer |
 |---|---|---|---|---|
-| 1 | **Opening** | **From yarn to your logo, under one roof.** / We knit, sew, embroider and print in our own workshop: uniforms, branded wear, banners and stickers. One shirt or the whole company. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
+| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
 | 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | Photo edge to edge, the word set large across its lower edge | Photo off the left edge, words right |
-| 3 | **Tailoring** | Dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
+| 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
 | 4 | **Printing** | We put your logo on clothes, flasks, banners and stickers. | The scale jump: the banner fills the screen | The banner spans the full width |
 | 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. / You can pay by M-Pesa. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
 | 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
@@ -115,18 +117,18 @@ Each of sections 2 to 4 links to its part of Services. The thread runs through a
 **Its job:** let someone find their item and ask for a price in two taps.
 
 - **Opening:** **What we make** / Tap an item to ask for a price on WhatsApp, or call us.
-- **Jump links:** Knitting, Tailoring, Printing. They stay at the top while scrolling.
+- **Jump links:** Knitting, Tailoring, Printing, Banners. They stay at the top while scrolling.
 - **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. A tap opens WhatsApp with that item filled in. Two across on a phone, four on a computer.
 - **At the end of each group:** *Need something else? Ask us.*
 
 | Group | Items |
 |---|---|
-| **Knitting** | School sweaters, design sweaters, marvins, leg warmers, knitted skirts and dresses |
-| **Tailoring** | Dust coats, overalls, raincoats, shirts, skirts, trousers |
-| **Printing: clothes and gifts** | **Branded T-shirts and polos** (DTF print or embroidery), **embroidered logos** (on uniforms and workwear), **branded flasks and notebooks** (UV print) |
-| **Printing: large** | Banners, stickers, window graphics |
+| **Knitting** | School sweaters, design sweaters, marvins (also called beanies), leg warmers, knitted skirts and dresses |
+| **Tailoring** | **Staff uniforms** (for hotels, clinics, cleaning and security teams), dust coats, overalls, raincoats, shirts, skirts, trousers |
+| **Printing and embroidery** | **Branded T-shirts and polos** (DTF print or embroidery), **embroidered logos** (on uniforms and workwear), **branded flasks and notebooks** (UV print) |
+| **Banners and stickers** | Banners, stickers, window graphics |
 
-Items are named the way people ask for them. The method is small print.
+Each group has its own address, such as `/services#knitting`, so a link or a search result can open at the right place. Items are named the way people ask for them. The method is small print.
 
 **Prices:** "The price depends on how many you need, the material and the branding." No prices on the site.
 
@@ -179,8 +181,8 @@ A WhatsApp button opens with the message started. It's kept to a line or two, so
 | Where | Message |
 |---|---|
 | **Knitting and tailoring items** | Hi, I saw your website. I'd like a quote for **school sweaters**.<br>Quantity:<br>Colours: |
-| **Printing: clothes and gifts** | Hi, I saw your website. I'd like a quote for **branded T-shirts and polos**.<br>Quantity: |
-| **Printing: large** | Hi, I saw your website. I'd like a quote for **a banner**.<br>Size:<br>Quantity: |
+| **Printing and embroidery** | Hi, I saw your website. I'd like a quote for **branded T-shirts and polos**.<br>Quantity: |
+| **Banners and stickers** | Hi, I saw your website. I'd like a quote for **a banner**.<br>Size:<br>Quantity: |
 | **Companies** | Hi, I saw your website. I'd like a quote for **our company**.<br>We need: |
 | **Schools** | Hi, I saw your website. I'd like a quote for **our school**.<br>We need: |
 | **Individuals, the opening, the contact bar and the red panel** | Hi, I saw your website. I'd like a quote.<br>I need: |
@@ -226,6 +228,7 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 | **V6–V11** | Tailoring swatches, each a telling detail: dust coat pocket, overall zip, raincoat seam, shirt buttons, skirt pleats, trouser pocket | Services | 1:1 |
 | **V12–V14** | An embroidered logo on a uniform, a branded T-shirt, a branded flask | Services | 1:1 |
 | **V15–V17** | Banner corner, stickers, window graphic | Services | 1:1 |
+| **V18** | Staff uniform swatch: a tunic's contrast collar and piping | Services | 1:1 |
 | **W1–W3** | Finished work, one per group: a knitted sweater, a dust coat, a banner in place | Our work, Home | Mixed |
 | **W4–W6** | Finished work, one more per group: a cardigan, an overall, branded polos | Our work | Mixed |
 | **A1** | The floor, wide, with people working | About | 16:9 |
@@ -241,18 +244,19 @@ Home needs eleven: H1, K1, S1, P1, O1–O4 and W1–W3.
 - **Accessible:** readable contrast, tap targets of at least 48px, every photo described, everything reachable by keyboard, and reduced motion respected.
 - **Works on** current Android and iPhone browsers and on computers, from 360px wide.
 - **Search:** built in from the first session: a clear title and description per page, plain words people search for, a sitemap, the business details in a form Google reads, and Search Console. The owners set up the Google Business Profile and link it here. What happens when is in [tracker.md](tracker.md).
+- **AI assistants:** many people now ask ChatGPT or Gemini instead of searching. What helps there is the same plain groundwork: every fact as text in the page, one clear sentence saying who, what and where, each service under its own heading, the same name, number and town everywhere online, and nothing that keeps their readers out. No separate file for them (`llms.txt`): Google says it isn't needed.
 - **Link previews:** every page has a title, one line and a photo that look right in a WhatsApp chat.
 - **Previews stay out of Google** until launch.
 
-Starting titles, settled in the first session:
+Addresses and titles, settled in the first session. Titles start with what people search for, such as "uniforms in Nairobi" or "T-shirt printing", because hardly anyone searches for the name yet. Link previews start with the name instead, because in a chat people want to know who it is. The text lives in `src/data/pages.ts`.
 
-| Page | Title |
-|---|---|
-| Home | Apple Graphics: uniforms, branding and printing in [town] |
-| Services | What we make: school sweaters, workwear, embroidery, banners |
-| Our work | Our work: uniforms, branded wear and banners |
-| About | About us: our workshop and machines |
-| Contact | Contact Apple Graphics: WhatsApp, call, find us |
+| Page | Address | Title |
+|---|---|---|
+| Home | `/` | Uniforms, embroidery and printing in [town] \| Apple Graphics |
+| Services | `/services` | School sweaters, workwear, T-shirts, banners \| Apple Graphics |
+| Our work | `/our-work` | Our work: uniforms, branding, banners \| Apple Graphics |
+| About | `/about` | Our workshop and machines in Ruiru, [town] \| Apple Graphics |
+| Contact | `/contact` | Contact Apple Graphics in Ruiru, [town]: call or WhatsApp |
 
 ## 8. Open points and limits
 
@@ -276,4 +280,10 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Leave out anything that could confuse or slow people down (section 8) | The site's job is to start the conversation, not replace it |
 | 2026-12-18 | Plain headings and wording a person would say aloud (section 3) | Slogans make a real workshop sound like any other website |
 | 2026-12-18 | Real photos only on Our work, About and Contact | Those pages are claims about real work and a real place |
+| 2026-12-18 | The header shows the apple with the whole name, "Apple Graphics, Knitters & Printers", in our own type | The logo's lettering can't be read at that size, and "Apple Graphics" alone leaves out the knitting. A new name or logo is then one change |
+| 2026-12-18 | Staff uniforms lead Tailoring | They're popular, and companies are the first audience |
+| 2026-12-18 | Services stays one page, with a heading and an address per group | Every service is covered. A page of its own for each would rank better in search, and can be added later, quoted separately |
+| 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
+| 2026-12-18 | "Nairobi" where the site introduces the business, "Ruiru, near OJ" where someone would travel or look it up | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. The footer and About say "Ruiru, just outside Nairobi", so the two always agree |
+| 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |

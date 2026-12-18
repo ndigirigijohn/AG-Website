@@ -15,3 +15,7 @@ coverage/
 .vscode/
 .idea/
 *.log
+
+# Astro
+.astro/
+.vercel/

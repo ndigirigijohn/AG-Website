@@ -1,0 +1,7 @@
+packages:
+  - .
+
+# A new version is used only after three days, and install scripts run only
+# for packages listed here.
+minimumReleaseAge: 4320
+onlyBuiltDependencies: []

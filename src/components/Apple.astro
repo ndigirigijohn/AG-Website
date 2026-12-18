@@ -1,0 +1,15 @@
+---
+/* The logo's apple. `outline` draws it in one colour, the text colour around it. */
+import { apple } from "./logo-paths.ts";
+
+interface Props {
+  outline?: boolean;
+  class?: string;
+}
+const { outline = false, class: className, ...rest } = Astro.props;
+---
+
+<svg viewBox={apple.viewBox} class={className} aria-hidden="true" {...rest}>
+  <path d={apple.fruit} class={outline ? "fill-current" : "fill-brand"}></path>
+  <path d={apple.leaves} class={outline ? "fill-current" : "fill-leaf"}></path>
+</svg>

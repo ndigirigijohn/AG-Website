@@ -1,0 +1,91 @@
+---
+import Contact from "../components/Contact.astro";
+import Yarn from "../components/Yarn.astro";
+import { directions, hours, phoneLink, phoneText } from "../data/business.ts";
+import { askQuestion } from "../data/messages.ts";
+import { pages } from "../data/pages.ts";
+import Page from "../layouts/Page.astro";
+---
+
+<Page page={pages.contact} ask={false}>
+  <section class="contact">
+    <div class="wrap">
+      <h1 class="text-title">Contact us</h1>
+      <a href={phoneLink} class="number">{phoneText}</a>
+      <div class="rest">
+        <Contact message={askQuestion} />
+        <dl>
+          <div>
+            <dt>Open</dt>
+            <dd>{hours.text}</dd>
+          </div>
+          <div>
+            <dt>Find us</dt>
+            <dd>{directions}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <Yarn run="cross" class="yarn" />
+  </section>
+</Page>
+
+<style>
+  .contact {
+    padding-top: 2.5rem;
+  }
+  .number {
+    display: block;
+    margin: 1.5rem 0 2.5rem -0.04em;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    font-size: clamp(2.75rem, 15.4vw, 14rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  dl {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  dt {
+    color: var(--color-ink-faint);
+  }
+  dd {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: var(--font-weight-strong);
+  }
+  .yarn {
+    width: 100%;
+    height: 24rem;
+    margin-bottom: -5rem;
+  }
+  @media (min-width: 64rem) {
+    .contact {
+      padding-top: 5vw;
+    }
+    .number {
+      font-size: clamp(5.5rem, 12.6vw, 14.5rem);
+      margin-block: 2vw 4vw;
+    }
+    .rest {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+    dl {
+      display: flex;
+      gap: 5vw;
+      margin: 0;
+    }
+    .yarn {
+      height: 30vw;
+      margin: 0 0 -9vw;
+    }
+  }
+</style>

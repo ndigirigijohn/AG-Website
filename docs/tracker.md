@@ -8,7 +8,7 @@ Where the website stands, one session per step. What each part should be is in [
 
 | | Session | What's in it | Done when | Date |
 |---|---|---|---|---|
-| [ ] | **1. Set up**<br>(plan 3, 7) | **The site:** Astro, AG Hub's design settings with larger type, self-hosted fonts, the checks and the content security rules.<br>**The shared frame:** header, menu, footer and red panel in simple form, for all five pages and the not-found page.<br>**One place each** for business details (confirmed or not), photos (sample or real) and messages, and the live check that reads them.<br>**Security rules** sent by the preview address exactly as they will be live, so anything they block shows early. Small images are never turned into inline data.<br>**Search foundations:** see below. | Every page opens with its own title and link preview; a preview address works on a phone and is hidden from Google; a live build refuses unconfirmed details | |
+| [ ] | **1. Set up**<br>(plan 3, 7) | **The site:** Astro, AG Hub's design settings with larger type, self-hosted fonts, the checks and the content security rules.<br>**The shared frame:** header, menu, footer and red panel in simple form, for all five pages and the not-found page.<br>**One place each** for business details (confirmed or not), photos (sample or real) and messages, and the live check that reads them.<br>**Security rules** sent by the preview address exactly as they will be live, so anything they block shows early. Small images are never turned into inline data.<br>**Search foundations:** see below. | Every page opens with its own title and link preview; a preview address works on a phone and is hidden from Google; a live build refuses unconfirmed details<br>**Built and checked 18 Dec 2026** at phone, tablet and computer sizes. **Left:** put it on a preview address, then look at it on a real phone and send the link in WhatsApp. | |
 | [ ] | **2. Prove the thread**<br>(plan 2, 3) | A rough Home with plain blocks and the thread through all eight sections: yarn, loops, seam, embroidery, apple. The finished version for reduced motion and browsers that can't draw it on scroll. The contact bar, and the thread turning white on the red panel. | It feels right and scrolls smoothly on a real phone, and it's approved. If not, simplify it here, before anything is built on it. | |
 | [ ] | **3. Finish Home**<br>(plan 3 to 6) | The full layout for phone and computer, type, wording, the eleven sample photos, and Home's messages. A first page-weight check, because eleven detailed photos have to fit in 1 MB. Every line read aloud. | Home is at final quality, with only the photos and unconfirmed details still to swap | |
 | [ ] | **4. The other four pages**<br>(plan 4 to 6) | **Services:** the swatch book, jump links, a message per item.<br>**Our work:** the gallery by group, and captions.<br>**About:** the story and the machines.<br>**Contact:** call, WhatsApp, map link, hours, the corrected catalogue.<br>**Not found.**<br>The remaining sample photos. | All the wording is in, and every button opens the right message on Android and iPhone | |
@@ -32,17 +32,17 @@ Search is built in from the first session, because titles, headings and addresse
 | **Session 1** | A short look at what people in Kenya search for (such as "school sweaters", "branded T-shirts", "banner printing"), to settle titles, headings and page addresses. Then the foundations: a title and description per page, one main heading each, link previews, sitemap, the business details in a form Google reads, and previews hidden from Google. |
 | **Sessions 3 and 4** | Plain words people search for in headings and text, where they read naturally. Every photo named and described. Links between pages that say where they go. |
 | **Session 5** | Check every page's search result and link preview. |
-| **Launch** | Open the site to Google, register with Search Console, send the sitemap. |
-| **After launch** | One look at Search Console after about a month, to see what people search for. |
+| **Launch** | Open the site to Google, register with Search Console and send the sitemap. Do the same with Bing Webmaster Tools, because ChatGPT's search is reported to draw on Bing. |
+| **After launch** | One look at Search Console after about a month, to see what people search for. Ask ChatGPT and Gemini for a uniform maker in the town, and see whether the site comes up. |
 
-The Google Business Profile is set up by the owners. For local searches it can matter as much as the site, and Google has to verify it, so it's worth starting before launch.
+The Google Business Profile is set up by the owners. For local searches it can matter as much as the site, and Google has to verify it, so it's worth starting before launch. Reviews there, and the same name, number and town on every listing, also help AI assistants recommend the business.
 
 ## Waiting on
 
 | Detail | For now | Needed by |
 |---|---|---|
 | Phone and WhatsApp number | +254 721 767044 (from the catalogue) | Session 6 |
-| Location | Nairobi | Session 6 |
+| Location | Nairobi in general, Ruiru near OJ for directions. The exact building and a map pin are still needed. | Session 6 |
 | Opening hours | Monday to Saturday, 8am to 6pm | Session 6 |
 | How we started | Sample text | Session 6 |
 | Customers we may name | Section left out | Any time |

@@ -1,0 +1,13 @@
+---
+/* The full logo with its own lettering, in one colour: the text colour around it. */
+import { name } from "../data/business.ts";
+import { apple, wordmark } from "./logo-paths.ts";
+
+const { class: className } = Astro.props;
+---
+
+<svg viewBox={wordmark.viewBox} class:list={["fill-current", className]} role="img" aria-label={name}>
+  <path d={apple.fruit}></path>
+  <path d={apple.leaves}></path>
+  <path d={wordmark.letters}></path>
+</svg>

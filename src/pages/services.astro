@@ -1,0 +1,109 @@
+---
+import Opening from "../components/Opening.astro";
+import { phoneLink, phoneText } from "../data/business.ts";
+import { askForItem } from "../data/messages.ts";
+import { pages } from "../data/pages.ts";
+import { groups } from "../data/services.ts";
+import Page from "../layouts/Page.astro";
+---
+
+<Page page={pages.services}>
+  <Opening title="What we make">
+    <p>
+      Tap an item to ask for a price on WhatsApp, or call us on{" "}
+      <a href={phoneLink} class="link font-strong whitespace-nowrap">{phoneText}</a>.
+    </p>
+    <p class="mt-4 text-base text-ink-soft">
+      The price depends on how many you need, the material and the branding.
+    </p>
+  </Opening>
+
+  <div class="wrap groups">
+    {groups.map((group) => (
+      <section id={group.id} class="group">
+        <h2 class="text-section">{group.title}</h2>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={askForItem(item.ask, group.details)} class="item">
+                <span class="name">{item.name}</span>
+                {item.note && <span class="text-ink-faint">{item.note}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Page>
+
+<style>
+  .groups {
+    position: relative;
+    padding-block: 7rem 5rem;
+  }
+  .group + .group {
+    margin-top: 5rem;
+  }
+  ul {
+    margin-top: 1.5rem;
+  }
+  li {
+    border-top: 2px solid var(--color-line);
+  }
+  .item {
+    display: block;
+    padding-block: 1rem;
+  }
+  .item > span {
+    display: block;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    font-size: 1.375rem;
+    line-height: var(--text-title--line-height);
+    letter-spacing: -0.02em;
+  }
+  .item .name + span {
+    margin-top: 0.375rem;
+  }
+  @media (hover: hover) {
+    .item:hover .name {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.2em;
+    }
+  }
+  @media (min-width: 64rem) {
+    .groups {
+      padding-block: 11rem 8rem;
+    }
+    .group {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 2rem;
+    }
+    .group + .group {
+      margin-top: 8rem;
+    }
+    ul {
+      margin-top: 0;
+    }
+    .name {
+      flex: none;
+      font-size: clamp(1.75rem, 2.7vw, 3.25rem);
+    }
+    .item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 1.25rem;
+    }
+    .item .name + span {
+      margin-top: 0;
+      text-align: right;
+    }
+  }
+</style>

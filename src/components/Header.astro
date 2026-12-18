@@ -1,0 +1,227 @@
+---
+/*
+  Phone: the logo and a Menu button, which opens the pages in large type.
+  Computer: the pages and the phone number, kept at the top while scrolling.
+  The menu is the browser's own popover, so it works without a script.
+*/
+import { name, phoneLink, phoneText, tagline } from "../data/business.ts";
+import { pageList } from "../data/pages.ts";
+import Apple from "./Apple.astro";
+import Contact from "./Contact.astro";
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const inMenu = pageList.filter((page) => page.path !== "/");
+---
+
+<header class="bg-bg lg:sticky lg:top-0 lg:z-10">
+  <div class="wrap flex h-19 items-center justify-between gap-2 lg:h-24">
+    <a href="/" class="brand -my-2 py-2" aria-label={`${name}, ${tagline}, home`}>
+      <Apple class="mark" />
+      <span>{name}<small>{tagline}</small></span>
+    </a>
+
+    <nav class="hidden items-center gap-10 lg:flex xl:gap-14" aria-label="Main">
+      {inMenu.map((page) => (
+        <a href={page.path} class="tab" aria-current={page.path === path ? "page" : undefined}>
+          {page.label}
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M1 6C20 1 34 2 50 5S82 9 99 4" vector-effect="non-scaling-stroke" />
+          </svg>
+        </a>
+      ))}
+      <a href={phoneLink} class="font-strong whitespace-nowrap py-3 tabular-nums">{phoneText}</a>
+    </nav>
+
+    <button type="button" popovertarget="menu" class="menu-button lg:hidden">Menu</button>
+    <a href="#pages" class="menu-fallback lg:hidden">Menu</a>
+  </div>
+</header>
+
+<nav id="menu" popover class="on-dark" aria-label="Menu">
+  <div class="menu-in wrap">
+    <div class="flex h-19 items-center justify-between">
+      <a href="/" class="brand -my-2 py-2" aria-label={`${name}, ${tagline}, home`}>
+        <Apple class="mark" outline />
+        <span>{name}<small>{tagline}</small></span>
+      </a>
+      <button type="button" popovertarget="menu" popovertargetaction="hide" class="menu-button">Close</button>
+    </div>
+    <ul class="menu-pages">
+      {pageList.map((page) => (
+        <li>
+          <a href={page.path} aria-current={page.path === path ? "page" : undefined}>
+            {page.label}
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M1 6C20 1 34 2 50 5S82 9 99 4" vector-effect="non-scaling-stroke" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div>
+      <p class="mb-4 font-strong tabular-nums">{phoneText}</p>
+      <Contact />
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Close the menu when leaving, so Back doesn't return to a page covered by it.
+  window.addEventListener("pagehide", () => {
+    const menu = document.getElementById("menu");
+    if (menu?.matches(":popover-open")) menu.hidePopover();
+  });
+</script>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    font-size: min(1.25rem, 5.4vw);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand span {
+    line-height: 1.15;
+  }
+  .brand small {
+    display: block;
+    margin-top: 0.15em;
+    font-family: var(--font-body);
+    font-size: 0.68em;
+    letter-spacing: 0;
+  }
+  .mark {
+    width: auto;
+    height: min(2.75rem, 12vw);
+  }
+  @media (min-width: 64rem) {
+    .mark {
+      height: 3.25rem;
+    }
+    .brand {
+      font-size: 1.5rem;
+      gap: 0.75rem;
+    }
+  }
+
+  /* A short length of thread marks the page you're on. */
+  .tab,
+  .menu-pages a {
+    position: relative;
+  }
+  .tab {
+    padding-block: 0.75rem;
+  }
+  .tab svg,
+  .menu-pages svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    stroke: var(--color-brand);
+    stroke-linecap: round;
+    visibility: hidden;
+  }
+  .tab svg {
+    bottom: 0.25rem;
+    height: 0.5rem;
+    stroke-width: 3px;
+  }
+  .menu-pages svg {
+    bottom: -0.1em;
+    height: 0.75rem;
+    stroke-width: 5px;
+  }
+  [aria-current] svg {
+    visibility: visible;
+  }
+  @media (hover: hover) {
+    .tab:hover svg {
+      visibility: visible;
+      stroke: var(--color-line-strong);
+    }
+    .tab[aria-current]:hover svg {
+      stroke: var(--color-brand);
+    }
+  }
+
+  .menu-button,
+  .menu-fallback {
+    min-height: 3rem;
+    min-width: 3rem;
+    margin-right: -0.75rem;
+    padding-inline: 0.75rem;
+    font-weight: var(--font-weight-strong);
+    cursor: pointer;
+  }
+  .menu-fallback {
+    display: none;
+    align-items: center;
+  }
+
+  #menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-ink);
+    color: var(--color-on-brand);
+  }
+  .menu-in {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 100%;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+  .menu-pages a {
+    display: inline-block;
+    padding-block: 0.12em;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    font-size: var(--text-menu);
+    line-height: var(--text-menu--line-height);
+    letter-spacing: var(--tracking-display);
+  }
+  :global(html:has(#menu:popover-open)) {
+    overflow: hidden;
+  }
+  @media (min-width: 64rem) {
+    #menu {
+      display: none;
+    }
+    :global(html:has(#menu:popover-open)) {
+      overflow: visible;
+    }
+  }
+
+  /* Older browsers: Menu goes to the page links at the end of the page. */
+  @supports not selector(:popover-open) {
+    #menu,
+    .menu-button {
+      display: none;
+    }
+    .menu-fallback {
+      display: inline-flex;
+    }
+    @media (min-width: 64rem) {
+      .menu-fallback {
+        display: none;
+      }
+    }
+  }
+</style>

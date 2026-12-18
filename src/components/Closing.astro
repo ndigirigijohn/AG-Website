@@ -1,0 +1,146 @@
+---
+/*
+  The red panel that closes every page: the question, the two buttons, the apple and the footer.
+  Contact leaves out the question and the buttons, because the page itself is those.
+*/
+import { directions, hours, phoneLink, phoneText, summary } from "../data/business.ts";
+import { pageList } from "../data/pages.ts";
+import Apple from "./Apple.astro";
+import Contact from "./Contact.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  ask?: boolean;
+}
+const { ask = true } = Astro.props;
+---
+
+<footer class="on-dark closing" id="pages">
+  <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="curve" aria-hidden="true">
+    <path d="M0 12C180 -14 330 8 520 48S860 112 1000 66V100H0Z"></path>
+  </svg>
+  <div class="red">
+    <div class="wrap">
+      {ask && (
+        <section class="ask">
+          <Apple outline class="big-apple" />
+          <h2 class="question">What do you need made?</h2>
+          <Contact class="ask-buttons" />
+        </section>
+      )}
+
+      <div class:list={["foot", { alone: !ask }]}>
+        <div class="max-w-md">
+          <Logo class="h-19 w-auto" />
+          <p class="mt-5">{summary}</p>
+        </div>
+        <ul>
+          {pageList.map((page) => (
+            <li><a href={page.path} class="foot-link">{page.label}</a></li>
+          ))}
+        </ul>
+        <div>
+          <a href={phoneLink} class="foot-link tabular-nums">{phoneText}</a>
+          <p class="py-2">{hours.text}</p>
+          <p class="py-2">{directions}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .closing {
+    position: relative;
+    color: var(--color-on-brand);
+    overflow: clip;
+  }
+  .curve {
+    display: block;
+    width: 100%;
+    height: clamp(3.5rem, 13vw, 14rem);
+    margin-bottom: -1px;
+    fill: var(--color-brand);
+  }
+  .red {
+    background: var(--color-brand);
+    font-weight: var(--font-weight-strong);
+  }
+  .question {
+    font-size: var(--text-giant);
+    line-height: var(--text-giant--line-height);
+  }
+  .big-apple {
+    width: 108vw;
+    max-width: 44rem;
+    margin: 0 0 2.5rem 4vw;
+  }
+  .ask {
+    padding-top: 0.5rem;
+  }
+  .ask-buttons {
+    margin-top: 2.25rem;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2.5rem 1.5rem;
+    margin-top: 5rem;
+    padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom));
+    border-top: 2px solid rgb(255 255 255 / 0.4);
+  }
+  .foot > :first-child {
+    grid-column: 1 / -1;
+  }
+  .foot.alone {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .foot-link {
+    display: inline-block;
+    min-width: 3rem;
+    padding-block: 0.6875rem;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.3em;
+  }
+  @media (hover: hover) {
+    .foot-link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .ask {
+      position: relative;
+      min-height: 41vw;
+      padding-top: 5vw;
+    }
+    .question {
+      position: relative;
+      max-width: 5em;
+      font-size: clamp(5rem, 8.4vw, 10rem);
+    }
+    .ask-buttons {
+      position: relative;
+      margin-top: 3.5rem;
+    }
+    .big-apple {
+      position: absolute;
+      right: -9vw;
+      top: 0;
+      width: 42vw;
+      max-width: none;
+      margin: 0;
+    }
+    .foot {
+      position: relative;
+      grid-template-columns: 1fr auto auto;
+      gap: 6vw;
+      margin-top: 3vw;
+      padding-block: 3rem;
+    }
+    .foot > :first-child {
+      grid-column: auto;
+    }
+  }
+</style>

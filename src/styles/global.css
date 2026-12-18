@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Fonts, served from the site. The fallbacks are sized to match, so text doesn't jump. */
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/inter/files/inter-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins fallback";
+  src: local("Arial"), local("Roboto");
+  ascent-override: 92.33%;
+  descent-override: 30.78%;
+  line-gap-override: 8.79%;
+  size-adjust: 113.73%;
+}
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial"), local("Roboto");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* The page's side margins. */
+  .wrap {
+    margin-inline: auto;
+    max-width: var(--container-page);
+    padding-inline: var(--size-edge);
+  }
+
+  /* Call and WhatsApp: always the same size. They stack only when there's no room, such as with very large text. */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+    gap: 0.75rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--size-button);
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-button);
+    background: var(--color-action);
+    color: var(--color-action-ink);
+    font-weight: var(--font-weight-strong);
+    white-space: nowrap;
+    transition:
+      transform var(--duration-tap) var(--ease-standard),
+      background-color var(--duration-quick) var(--ease-standard);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    flex: none;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--color-action-hover);
+    }
+  }
+  .on-dark .btn {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .on-dark .btn:hover {
+      background: var(--color-sunken);
+    }
+  }
+  @media (min-width: 64rem) {
+    .pair {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .btn {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Links in text. The line is always there, so nobody has to hover to find them. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-line-strong);
+  }
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .on-dark .link {
+    text-decoration-color: rgb(255 255 255 / 0.55);
+  }
+}

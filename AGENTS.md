@@ -6,15 +6,43 @@ What each page does, how it looks and its key wording are in [docs/plan.md](docs
 
 ## Stack
 
-- **Astro 7** building static pages. No client-side JavaScript unless a page truly needs it.
-- **Tailwind CSS 4,** using the same design settings as AG Hub (theme variables, no raw values).
+- **Astro 7** building static pages. No client-side JavaScript unless a page truly needs it. The only script closes the phone menu when someone leaves the page.
+- **Tailwind CSS 4,** with its own copy of AG Hub's design settings and larger type (theme variables, no raw values).
 - **Images** through Astro's image pipeline: resized and compressed at build time.
 - **TypeScript 6** with `astro check` for typechecking (`astro check` doesn't support TypeScript 7 yet; move up when it does), **Biome** for lint and format, **pnpm 12**.
 - **Stylesheets are never inlined** (`build.inlineStylesheets: 'never'`), so the strict Content Security Policy holds.
 - **Packaging:** a small Docker image holding the built pages and Caddy to serve them. It runs alongside AG Hub on the same setup.
 - **CI** on GitHub Actions: typecheck, lint and build on every push. A merge to `main` deploys to staging, and a version tag deploys to live after a manual approval.
 
-How to install, run, test and build is added here once the project is scaffolded.
+## Working in the repo
+
+Needs Node.js 26 (see `.node-version`) and pnpm 12 (pinned in `package.json`).
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:4321
+pnpm check        # typecheck, lint and build: what CI runs
+pnpm format       # fixes formatting
+pnpm build        # a preview build in dist/, with "noindex" on every page
+pnpm preview      # serves dist/ with the real security rules
+SITE_URL=https://… pnpm build:live   # the only build search engines may list
+```
+
+`build:live` stops, and lists why, while a business detail is unconfirmed, a must-have photo isn't real or `SITE_URL` isn't set.
+
+**Layout:**
+
+- `src/data`: one place each for the business details (`business.ts`), page addresses and titles (`pages.ts`), what we make (`services.ts`), the WhatsApp messages (`messages.ts`) and the photo list (`photos.ts`). Pages read these, and never repeat a number, an address or a message.
+- `src/layouts/Page.astro`: the frame of every page, with its title, link preview and business facts for search.
+- `src/components`: the header and menu, the red panel (`Closing.astro`), the Call and WhatsApp pair (`Contact.astro`), the opening of an inner page, the yarn and the logo. `logo-paths.ts` is the logo's drawing.
+- `src/styles/theme.css`: every colour, type size and timing. `global.css`: fonts, buttons and links.
+- `src/lib/live-check.ts`: what stops a live build.
+- `src/assets/photos`: photos, named as in docs/plan.md, section 6.
+- `deploy/headers.json`: the security rules every host must send.
+
+A component that takes a `class` from a page also has to pass on the rest of its props (`{...rest}`), or the page's styles don't reach it.
+
+**Hosting:** the output is plain files, and any static host will do. It must send `deploy/headers.json`, serve `/services` from `services.html`, show `404.html` for missing pages, and give the build `SITE_URL`. `vercel.json` does this for previews only, with a copy of the same rules: change both together, and delete it (and the Vercel line in `astro.config.ts`) when the site moves to its real host.
 
 ## Rules
 
