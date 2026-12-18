@@ -109,7 +109,7 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 | 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | The knitting across the full width, then the photo off the left edge, then the words | Photo off the left edge, the knitting and words right |
 | 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | Photo off the right edge with a curved cut, stitched along it, then the words | Photo off the right edge with a curved cut, stitched along it, words left |
 | 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, then the scale jump: the banner fills the screen | The badge left, words right, then the banner across the full width |
-| 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. / You can pay by M-Pesa. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
+| 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
 | 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
 | 7 | **Our work** | *See more* | Three photos, offset left and right | Three photos at different sizes and heights |
 | 8 | **Red panel** | **What do you need made?** | The apple draws above the buttons | The apple draws beside them |
@@ -120,12 +120,12 @@ Each of sections 2 to 4 links to its part of Services. The thread runs through a
 
 ### Services: "What we make"
 
-**Its job:** let someone find their item and ask for a price in two taps.
+**Its job:** let someone find their item, see that we make it, and ask for a price.
 
-- **Opening:** **What we make** / Tap an item to ask for a price on WhatsApp, or call us.
+- **Opening:** **What we make** / Find what you need, then WhatsApp us or call for a price.
 - **Jump links:** Knitting, Tailoring, Printing, Banners. They stay at the top while scrolling.
-- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. A tap opens WhatsApp with that item filled in. Two across on a phone, four on a computer.
-- **At the end of each group:** *Need something else? Ask us.*
+- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. Two across on a phone, four on a computer.
+- **One button per group:** *WhatsApp us about knitting*. The items themselves aren't links, so nobody leaves the site while they're still looking.
 
 | Group | Items |
 |---|---|
@@ -180,15 +180,15 @@ Each group has its own address, such as `/services#knitting`, so a link or a sea
 
 ## 5. Calls and messages
 
-**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where a tap on an item opens WhatsApp, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
+**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where one button opens WhatsApp for a group or a photo, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
 
 A WhatsApp button opens with the message started. It's kept to a line or two, so people send it as it is; the details come out in the chat.
 
 | Where | Message |
 |---|---|
-| **Knitting and tailoring items** | Hi, I saw your website. I'd like a quote for **school sweaters**.<br>Quantity:<br>Colours: |
-| **Printing and embroidery** | Hi, I saw your website. I'd like a quote for **branded T-shirts and polos**.<br>Quantity: |
-| **Banners and stickers** | Hi, I saw your website. I'd like a quote for **a banner**.<br>Size:<br>Quantity: |
+| **Knitting, Tailoring** | Hi, I saw your website. I'd like a quote for **knitwear**.<br>Item:<br>Quantity:<br>Colours: |
+| **Printing and embroidery** | Hi, I saw your website. I'd like a quote for **printing or embroidery**.<br>Item:<br>Quantity: |
+| **Banners and stickers** | Hi, I saw your website. I'd like a quote for **a banner or stickers**.<br>Item:<br>Size:<br>Quantity: |
 | **Companies** | Hi, I saw your website. I'd like a quote for **our company**.<br>We need: |
 | **Schools** | Hi, I saw your website. I'd like a quote for **our school**.<br>We need: |
 | **Individuals, the opening, the contact bar and the red panel** | Hi, I saw your website. I'd like a quote.<br>I need: |
@@ -268,7 +268,7 @@ Addresses and titles, settled in the first session. Titles start with what peopl
 
 The sessions, progress and placeholders are in [tracker.md](tracker.md).
 
-**Left off the site for now,** because they'd raise questions better answered on a call: deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
+**Left off the site for now,** because they'd raise questions better answered on a call: how to pay, deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
 
 **The catalogue:** correct "name resistance" to "flame resistance" in the Industrial Uniform section, to match its products page. The download is part of the site from the start, as one file that's easy to replace. If the owners say the flame-resistant claim is wrong, a corrected file takes its place. Use the compressed copy (under 3 MB) for the download. Its cover says 2026.
 
@@ -294,4 +294,6 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
 | 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 may go beside the badge in section 4 instead |
 | 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
+| 2026-12-18 | On Services, one WhatsApp button per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
+| 2026-12-18 | Payment methods stay off the site | People here expect M-Pesa, so saying it tells them nothing. The paybill number comes from the owners with the agreed price |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |
