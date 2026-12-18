@@ -105,7 +105,7 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 | # | Section | Wording | Phone | Computer |
 |---|---|---|---|---|
-| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the yarn. The buttons show without scrolling. | Type on the left across half the screen, the yarn coming down the right |
+| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the yarn. The buttons show without scrolling. | Type on the left across half the screen, the yarn coming down the right |
 | 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | The knitting across the full width, then the photo off the left edge, then the words | Photo off the left edge, the knitting and words right |
 | 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | Photo off the right edge with a curved cut, stitched along it, then the words | Photo off the right edge with a curved cut, stitched along it, words left |
 | 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, then the scale jump: the banner fills the screen | The badge left, words right, then the banner across the full width |
