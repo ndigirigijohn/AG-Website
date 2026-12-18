@@ -26,7 +26,7 @@ Many customers will simply call and get every answer from a person, so the site 
 
 ## 2. The idea: one thread
 
-**From yarn to finished uniform, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
+**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
 
 **From the current brand, we take:**
 - the logo's single drawn line, which becomes the thread
@@ -99,7 +99,7 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 | # | Section | Wording | Phone | Computer |
 |---|---|---|---|---|
-| 1 | **Opening** | **From yarn to finished uniform, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
+| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
 | 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | Photo edge to edge, the word set large across its lower edge | Photo off the left edge, words right |
 | 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
 | 4 | **Printing** | We put your logo on clothes, flasks, banners and stickers. | The scale jump: the banner fills the screen | The banner spans the full width |
@@ -285,5 +285,5 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Services stays one page, with a heading and an address per group | Every service is covered. A page of its own for each would rank better in search, and can be added later, quoted separately |
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
 | 2026-12-18 | "Nairobi" where the site introduces the business, "Ruiru, near OJ" where someone would travel or look it up | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. The footer and About say "Ruiru, just outside Nairobi", so the two always agree |
-| 2026-12-18 | Home's headline ends in "finished uniform", not "your logo" | It names what people come for, and what they search for |
+| 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |
