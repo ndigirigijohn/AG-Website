@@ -41,7 +41,7 @@ export const pages = {
     label: "About",
     title: `Our workshop and machines in ${workshop.town}, ${town} | ${name}`,
     previewTitle: `${name}: our workshop`,
-    description: `Knitting, sewing, embroidery and printing machines under one roof. We're in ${place}, and we do all the work ourselves.`,
+    description: `Knitting, sewing, embroidery and printing machines under one roof. We're in ${place}.`,
   },
   contact: {
     path: "/contact",
