@@ -86,7 +86,7 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 ### On every page
 
-- **Top:** the apple and the name on the left, with the name set in Poppins; the full logo, in white, is in the red panel. On a computer, the page links and the phone number, kept in view while scrolling, with a short length of red thread under the current page. On a phone, a Menu button that opens the five pages in large type.
+- **Top:** the apple on the left, with "Apple Graphics" in Poppins and "Knitters & Printers" under it; the full logo, in white, is in the red panel. On a computer, the page links and the phone number, kept in view while scrolling, with a short length of red thread under the current page. On a phone, a Menu button that opens the five pages in large type.
 - **Contact bar (phone):** a slim bar with **Call** and **WhatsApp**, the same size, within reach of the thumb. It appears after the page's opening and leaves when the red panel arrives, so the same buttons never show twice. It's on every page except Contact. It stays inside the part of the page between the two, which needs no script.
 - **Red panel:** closes the page with one question, the two buttons and the thread's last drawing.
   - On a phone the apple is above the question; on a computer it's beside it, running off the edge. Its top edge is the catalogue's sweeping curve.
@@ -280,7 +280,7 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Leave out anything that could confuse or slow people down (section 8) | The site's job is to start the conversation, not replace it |
 | 2026-12-18 | Plain headings and wording a person would say aloud (section 3) | Slogans make a real workshop sound like any other website |
 | 2026-12-18 | Real photos only on Our work, About and Contact | Those pages are claims about real work and a real place |
-| 2026-12-18 | The header shows the apple with the name in Poppins, not the full logo | The logo's lettering and "Knitters & Printers" can't be read at that size, and a new name or logo is then one change |
+| 2026-12-18 | The header shows the apple with the whole name, "Apple Graphics, Knitters & Printers", in our own type | The logo's lettering can't be read at that size, and "Apple Graphics" alone leaves out the knitting. A new name or logo is then one change |
 | 2026-12-18 | Staff uniforms lead Tailoring | They're popular, and companies are the first audience |
 | 2026-12-18 | Services stays one page, with a heading and an address per group | Every service is covered. A page of its own for each would rank better in search, and can be added later, quoted separately |
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |

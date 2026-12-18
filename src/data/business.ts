@@ -9,6 +9,8 @@ interface Detail<T> {
 
 export const business = {
   name: { value: "Apple Graphics", confirmed: false },
+  /** The rest of the name, as on the logo. */
+  tagline: { value: "Knitters & Printers", confirmed: false },
   /** With the country code, digits only: calls, WhatsApp and the data Google reads. */
   phone: { value: "254721767044", confirmed: false },
   whatsapp: { value: "254721767044", confirmed: false },
@@ -25,6 +27,7 @@ export const business = {
 } satisfies Record<string, Detail<unknown>>;
 
 export const name = business.name.value;
+export const tagline = business.tagline.value;
 export const town = business.town.value;
 export const hours = business.hours.value;
 

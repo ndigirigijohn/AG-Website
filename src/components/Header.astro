@@ -4,7 +4,7 @@
   Computer: the pages and the phone number, kept at the top while scrolling.
   The menu is the browser's own popover, so it works without a script.
 */
-import { name, phoneLink, phoneText } from "../data/business.ts";
+import { name, phoneLink, phoneText, tagline } from "../data/business.ts";
 import { pageList } from "../data/pages.ts";
 import Apple from "./Apple.astro";
 import Contact from "./Contact.astro";
@@ -18,9 +18,9 @@ const inMenu = pageList.filter((page) => page.path !== "/");
 
 <header class="bg-bg lg:sticky lg:top-0 lg:z-10">
   <div class="wrap flex h-19 items-center justify-between gap-2 lg:h-24">
-    <a href="/" class="brand -my-2 py-2" aria-label={`${name}, home`}>
+    <a href="/" class="brand -my-2 py-2" aria-label={`${name}, ${tagline}, home`}>
       <Apple class="mark" />
-      <span>{name}</span>
+      <span>{name}<small>{tagline}</small></span>
     </a>
 
     <nav class="hidden items-center gap-10 lg:flex xl:gap-14" aria-label="Main">
@@ -43,9 +43,9 @@ const inMenu = pageList.filter((page) => page.path !== "/");
 <nav id="menu" popover class="on-dark" aria-label="Menu">
   <div class="menu-in wrap">
     <div class="flex h-19 items-center justify-between">
-      <a href="/" class="brand -my-2 py-2" aria-label={`${name}, home`}>
+      <a href="/" class="brand -my-2 py-2" aria-label={`${name}, ${tagline}, home`}>
         <Apple class="mark" outline />
-        <span>{name}</span>
+        <span>{name}<small>{tagline}</small></span>
       </a>
       <button type="button" popovertarget="menu" popovertargetaction="hide" class="menu-button">Close</button>
     </div>
@@ -87,13 +87,23 @@ const inMenu = pageList.filter((page) => page.path !== "/");
     letter-spacing: -0.02em;
     white-space: nowrap;
   }
+  .brand span {
+    line-height: 1.15;
+  }
+  .brand small {
+    display: block;
+    margin-top: 0.15em;
+    font-family: var(--font-body);
+    font-size: 0.68em;
+    letter-spacing: 0;
+  }
   .mark {
     width: auto;
-    height: min(2.5rem, 11vw);
+    height: min(2.75rem, 12vw);
   }
   @media (min-width: 64rem) {
     .mark {
-      height: 3rem;
+      height: 3.25rem;
     }
     .brand {
       font-size: 1.5rem;
