@@ -135,10 +135,10 @@ Items are named the way people ask for them. The method is small print.
 **Its job:** proof.
 
 - A staggered gallery of real work, with photos at their natural shapes: one or two across on a phone, three on a computer.
-- Sorted under Knitting, Tailoring and Printing. A filter can follow once there are about fifteen photos.
+- Sorted under Knitting, Tailoring and Printing, two photos each to start. More can be added any time.
 - Each photo has a short, factual caption: "School sweater with embroidered badge".
 - Each has *Ask for one like this*, which opens WhatsApp with that photo's own name filled in.
-- It opens with at least six good photos. Six strong ones beat twenty ordinary ones.
+- Six strong photos beat twenty ordinary ones.
 
 ### About: "Our workshop"
 
@@ -227,7 +227,7 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 | **V12–V14** | An embroidered logo on a uniform, a branded T-shirt, a branded flask | Services | 1:1 |
 | **V15–V17** | Banner corner, stickers, window graphic | Services | 1:1 |
 | **W1–W3** | Finished work, one per group: a knitted sweater, a dust coat, a banner in place | Our work, Home | Mixed |
-| **W4–W9** | Finished work, two more per group | Our work | Mixed |
+| **W4–W6** | Finished work, one more per group: a cardigan, an overall, branded polos | Our work | Mixed |
 | **A1** | The floor, wide, with people working | About | 16:9 |
 | **A2–A7** | The knitting, sewing, embroidery, DTF, UV and large-format machines, each at work | About | 4:5 |
 | **C1** | The entrance from the street | Contact | 3:2 |
@@ -260,7 +260,7 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 
 **Left off the site for now,** because they'd raise questions better answered on a call: deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
 
-**The catalogue:** correct "name resistance" to "flame resistance" in the Industrial Uniform section, to match its products page. It then claims flame-resistant wear, so it counts as unconfirmed until the owners say the claim is right, when they approve the wording. If it isn't, the claim comes out of both places. Use the compressed copy (under 3 MB) for the download. Its cover says 2026.
+**The catalogue:** correct "name resistance" to "flame resistance" in the Industrial Uniform section, to match its products page. The download is part of the site from the start, as one file that's easy to replace. If the owners say the flame-resistant claim is wrong, a corrected file takes its place. Use the compressed copy (under 3 MB) for the download. Its cover says 2026.
 
 **Not included** (quoted separately): an online shop or payments, customer logins or order tracking, a price calculator, an editing panel, a blog, other languages, links to AG Hub.
 
