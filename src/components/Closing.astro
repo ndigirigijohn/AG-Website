@@ -3,7 +3,7 @@
   The red panel that closes every page: the question, the two buttons, the apple and the footer.
   Contact leaves out the question and the buttons, because the page itself is those.
 */
-import { directions, hours, phoneLink, phoneText, summary } from "../data/business.ts";
+import { directions, hours, mapLink, phoneLink, phoneText, summary } from "../data/business.ts";
 import { pageList } from "../data/pages.ts";
 import Apple from "./Apple.astro";
 import AppleThread from "./AppleThread.astro";
@@ -52,7 +52,8 @@ const { ask = true, thread = false } = Astro.props;
         <div>
           <a href={phoneLink} class="foot-link tabular-nums">{phoneText}</a>
           <p class="py-2">{hours.text}</p>
-          <p class="py-2">Workshop: {directions}</p>
+          <p class="pt-2">Workshop: {directions}</p>
+          <a href={mapLink} class="link map">Open in Google Maps</a>
         </div>
       </div>
     </div>
@@ -123,6 +124,10 @@ const { ask = true, thread = false } = Astro.props;
   .foot.alone {
     margin-top: 0;
     border-top: 0;
+  }
+  .map {
+    display: inline-block;
+    padding-block: 0.6875rem;
   }
   .foot-link {
     display: inline-block;

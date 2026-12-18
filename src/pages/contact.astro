@@ -1,7 +1,7 @@
 ---
 import Contact from "../components/Contact.astro";
 import Yarn from "../components/Yarn.astro";
-import { directions, hours, phoneLink, phoneText } from "../data/business.ts";
+import { directions, hours, mapLink, phoneLink, phoneText } from "../data/business.ts";
 import { askQuestion } from "../data/messages.ts";
 import { pages } from "../data/pages.ts";
 import Page from "../layouts/Page.astro";
@@ -22,6 +22,7 @@ import Page from "../layouts/Page.astro";
           <div>
             <dt>Our workshop</dt>
             <dd>{directions}</dd>
+            <dd><a href={mapLink} class="link map">Open in Google Maps</a></dd>
           </div>
         </dl>
       </div>
@@ -56,6 +57,11 @@ import Page from "../layouts/Page.astro";
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
     font-weight: var(--font-weight-strong);
+  }
+  .map {
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: var(--text-base);
   }
   .yarn {
     width: 100%;

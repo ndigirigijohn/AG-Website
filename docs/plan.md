@@ -170,7 +170,7 @@ Each group has its own address, such as `/services#knitting`, so a link or a sea
 
 - **Opening:** **Contact us** and the phone number, very large; a tap calls it.
 - WhatsApp, with a general message.
-- Location with a photo of the entrance, so it's easy to spot, and *Open in Google Maps* (a link, not an embedded map).
+- Location with a photo of the entrance, so it's easy to spot, and *Open in Google Maps* (a link, not an embedded map). The link is in the footer too, so it's on every page.
 - Opening hours.
 - *Download our catalogue,* with the file size.
 
