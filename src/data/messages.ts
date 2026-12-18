@@ -10,6 +10,16 @@ const whatsapp = (...lines: string[]) =>
 /** The opening, the contact bar, the red panel, and individuals. */
 export const askGeneral = whatsapp("Hi, I saw your website. I'd like a quote.", "I need: ");
 
+/** Who we make for, on Home. */
+export const askForCompany = whatsapp(
+  "Hi, I saw your website. I'd like a quote for our company.",
+  "We need: ",
+);
+export const askForSchool = whatsapp(
+  "Hi, I saw your website. I'd like a quote for our school.",
+  "We need: ",
+);
+
 /** Contact. */
 export const askQuestion = whatsapp("Hi, I saw your website and I have a question.");
 

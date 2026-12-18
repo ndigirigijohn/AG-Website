@@ -1,0 +1,99 @@
+---
+/*
+  The thread's last drawing. White thread runs from the red panel's curve into the stem,
+  then draws the apple in one go: round the bowl, down the left, along the bottom, up the
+  right and into the leaves. The apple is the logo's own shape; wide strokes along its
+  lines uncover it, so the finished one is exactly the logo. A new logo needs new strokes.
+*/
+import { inTurn } from "../lib/thread.ts";
+import { apple } from "./logo-paths.ts";
+
+const { class: className, ...rest } = Astro.props;
+
+const thread = "M228 0C228 20 220 43 233 46C243 48 247 44 254 36";
+const strokes: [part: "fruit" | "leaves", width: number, d: string][] = [
+  ["fruit", 40, "M249 45C262 22 290 8 310 20C334 36 342 90 334 140L326 188"],
+  [
+    "fruit",
+    58,
+    "M326 186C338 178 350 184 342 194C332 206 306 210 284 190C236 160 200 104 150 106C124 106 96 124 76 154",
+  ],
+  ["fruit", 44, "M76 154C44 196 28 240 28 290C28 390 84 500 140 540"],
+  ["fruit", 22, "M140 540C170 560 200 572 230 576"],
+  ["fruit", 48, "M232 500C260 512 290 520 322 512"],
+  [
+    "fruit",
+    66,
+    "M204 506C208 540 250 572 310 574C400 572 490 470 530 396C570 320 576 250 530 200C490 158 420 150 360 168",
+  ],
+  [
+    "leaves",
+    78,
+    "M364 146C364 90 400 66 470 64C560 64 590 60 648 12C620 90 590 120 520 130C460 136 400 128 364 146",
+  ],
+  [
+    "leaves",
+    48,
+    "M316 140C322 90 290 76 250 64C210 48 200 30 188 16C186 60 200 100 240 110C280 118 300 124 314 138",
+  ],
+];
+const [first, ...rows] = inTurn([thread, ...strokes.map(([, , d]) => d)]);
+const parts = (["fruit", "leaves"] as const).map((part) => ({
+  part,
+  uncover: rows
+    .map((dash, i) => ({ ...dash, "stroke-width": strokes[i]?.[1] }))
+    .filter((_, i) => strokes[i]?.[0] === part),
+}));
+---
+
+<svg viewBox={apple.viewBox} class:list={["thread apple", className]} aria-hidden="true" {...rest}>
+  {parts.map(({ part, uncover }) => (
+    <>
+      <mask id={`draw-${part}`} maskUnits="userSpaceOnUse" x="0" y="0" width="660" height="622">
+        {uncover.map((dash) => <path {...dash} class="draw uncover" />)}
+      </mask>
+      <path d={apple[part]} class="shape" mask={`url(#draw-${part})`} />
+    </>
+  ))}
+  <path {...first} class="draw line" />
+</svg>
+
+<style>
+  .shape {
+    fill: currentColor;
+    stroke: none;
+  }
+  /* The width comes from each stroke. */
+  .apple {
+    stroke-width: unset;
+  }
+  .uncover {
+    stroke: white;
+  }
+  .line {
+    stroke: currentColor;
+    stroke-width: calc(4px * tan(atan2(651px, 108vw)));
+  }
+  .apple {
+    --to: 15vh;
+  }
+  @media (min-width: 40rem) {
+    .line {
+      stroke-width: calc(4px * tan(atan2(651px, 84vw)));
+    }
+  }
+  @media (min-width: 64rem) {
+    .line {
+      stroke-width: calc(4px * tan(atan2(651px, 42vw)));
+    }
+  }
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* On a computer the panel is the last screen, so the apple is timed to the page's end. */
+      .apple .draw {
+        animation-timeline: --closing;
+        animation-range: entry calc(0% + 30vh + var(--size-curve)) entry-crossing calc(100% - 28vh);
+      }
+    }
+  }
+</style>

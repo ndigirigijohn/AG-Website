@@ -26,7 +26,7 @@ Many customers will simply call and get every answer from a person, so the site 
 
 ## 2. The idea: one thread
 
-**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
+**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then an embroidered badge, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
 
 **From the current brand, we take:**
 - the logo's single drawn line, which becomes the thread
@@ -62,7 +62,13 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 - **Space:** one idea per screen on a phone.
 - **Motion:** only the thread moves, tied to the scroll. Buttons respond to a press. Nothing fades or flies in.
   - Browsers that can't draw it on scroll, and people who ask for less motion, see it finished.
-- **The thread in practice:** each section draws its own length of thread, and the lengths meet at fixed points on the section edges. Sections can then change height, or move, without breaking it. It never runs behind text people need to read. The loops and stitches are fixed shapes joined by plain lines that stretch, so nothing looks distorted. The seam is uncovered by a mask, because a dashed line can't draw itself.
+- **The thread in practice:**
+  - **One rule for the motion:** the end of the thread stays about 70% of the way down the screen, just ahead of what's being read. It stops when the scroll stops, and goes back when it goes back. Loops, the badge and the apple take more scroll than their height, so they don't race.
+  - **Joins:** each section draws its own length of thread, and the lengths meet at fixed points on the section edges. Sections can then change height, or move, without breaking it.
+  - **It never runs behind text** people need to read. It may go behind photos, and shows between them.
+  - **Two kinds of piece:** the loops, the stitches and the apple are fixed shapes, drawn along their length. The plain lines between them stretch, and are uncovered from the top down.
+  - **The apple** is the logo's own shape, uncovered along its lines, so the finished one is exactly the logo.
+  - **Sections 5 to 7 are calm** on purpose, so the apple stands out.
 
 ### Wording
 
@@ -99,16 +105,16 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 | # | Section | Wording | Phone | Computer |
 |---|---|---|---|---|
-| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
-| 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | Photo edge to edge, the word set large across its lower edge | Photo off the left edge, words right |
-| 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
-| 4 | **Printing** | We put your logo on clothes, flasks, banners and stickers. | The scale jump: the banner fills the screen | The banner spans the full width |
+| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the yarn. The buttons show without scrolling. | Type on the left across half the screen, the yarn coming down the right |
+| 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | The knitting across the full width, then the photo off the left edge, then the words | Photo off the left edge, the knitting and words right |
+| 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | Photo off the right edge with a curved cut, stitched along it, then the words | Photo off the right edge with a curved cut, stitched along it, words left |
+| 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, then the scale jump: the banner fills the screen | The badge left, words right, then the banner across the full width |
 | 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. / You can pay by M-Pesa. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
 | 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
 | 7 | **Our work** | *See more* | Three photos, offset left and right | Three photos at different sizes and heights |
 | 8 | **Red panel** | **What do you need made?** | The apple draws above the buttons | The apple draws beside them |
 
-Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, embroidery in 4, a plain line from 5 to 7, the apple in 8.
+Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, an embroidered badge in 4, a plain line from 5 to 7, the apple in 8.
 
 **Customers we serve** goes between 6 and 7 once there are names we have permission to show. Until then the section isn't there at all.
 
@@ -216,7 +222,7 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 
 | Code | Photo | Used in | Shape |
 |---|---|---|---|
-| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Home opening, link preview | 4:5, with space to crop to 16:9 |
+| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Link preview, and perhaps Home, Printing and embroidery | 4:5, with space to crop to 16:9 |
 | **K1** | Knitted loops very close, with a cone of yarn behind | Home, Knitting | 4:5 |
 | **S1** | A seam being sewn on heavy cotton, the needle and a hand | Home, Tailoring | 4:5 |
 | **P1** | A wide banner coming off the large-format printer | Home, Printing | 16:9 |
@@ -286,4 +292,6 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
 | 2026-12-18 | The business is "in Nairobi, with a workshop in Ruiru, OJ" | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. Contact and the footer name the workshop on its own |
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
+| 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 may go beside the badge in section 4 instead |
+| 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |

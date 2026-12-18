@@ -1,0 +1,81 @@
+/*
+  The red thread. It's finished by default. Where the browser can tie an animation to the
+  scroll, and the person hasn't asked for less motion, it draws itself instead.
+
+  One rule keeps it together: the end of the thread sits on a line 70% of the way down the
+  screen. Each piece starts as its top crosses that line and ends as its bottom does, so one
+  piece finishes exactly where and when the next one starts, whatever their heights.
+
+  Loops and stitches need more scroll than their height. They finish higher up the screen
+  (--to), and the piece after them starts from there (--from) and catches up. The --to of
+  a piece and the --from of the next must match, so a section sets both with one --after.
+*/
+@layer components {
+  .thread {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: var(--size-thread);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /*
+    Shapes: drawn across the whole page width, and scaled with it. `--px` is one real pixel
+    inside the drawing, so the thread stays as thick as it is everywhere else.
+  */
+  .thread-shape {
+    --px: calc(1px * tan(atan2(390px, 100vw)));
+    left: 0;
+    width: 100%;
+    height: auto;
+    stroke-width: calc(4 * var(--px));
+  }
+  @media (min-width: 64rem) {
+    .thread-shape {
+      --px: calc(1px * tan(atan2(1440px, 100vw)));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .thread {
+      view-timeline: --thread block;
+      view-timeline-inset: 70% 30%;
+    }
+    /*
+      Plain lines stretch, so they're uncovered from the top down.
+      The name is a variable for the build's sake: otherwise it folds the timeline into
+      `animation`, which no browser accepts, and nothing moves.
+    */
+    .thread-line,
+    .thread .draw {
+      --motion: thread-draw;
+      animation: var(--motion) 1s linear both;
+      animation-timeline: --thread;
+      animation-range: cover calc(0% + var(--from, 0vh)) cover calc(100% + var(--to, 0vh));
+    }
+    .thread-line {
+      --motion: thread-uncover;
+    }
+  }
+}
+@keyframes thread-draw {
+  from {
+    stroke-dashoffset: 1004;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes thread-uncover {
+  from {
+    clip-path: inset(0 -4px 100%);
+  }
+  to {
+    clip-path: inset(0 -4px -4px);
+  }
+}

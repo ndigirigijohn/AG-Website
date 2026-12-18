@@ -1,12 +1,19 @@
 ---
 import Contact from "../components/Contact.astro";
+import ContactBar from "../components/ContactBar.astro";
+import Customers from "../components/home/Customers.astro";
+import Knitting from "../components/home/Knitting.astro";
+import Ordering from "../components/home/Ordering.astro";
+import Printing from "../components/home/Printing.astro";
+import Tailoring from "../components/home/Tailoring.astro";
+import Work from "../components/home/Work.astro";
 import Yarn from "../components/Yarn.astro";
 import { town } from "../data/business.ts";
 import { pages } from "../data/pages.ts";
 import Page from "../layouts/Page.astro";
 ---
 
-<Page page={pages.home}>
+<Page page={pages.home} thread>
   <section class="home">
     <div class="wrap words">
       <h1>From yarn to <span>finished product,</span> <span>under one roof.</span></h1>
@@ -16,9 +23,18 @@ import Page from "../layouts/Page.astro";
       </p>
       <Contact class="buttons" />
     </div>
-    <Yarn run="sweep" class="yarn lg:hidden" />
-    <Yarn run="fall" class="yarn max-lg:hidden" />
+    <Yarn run="sweep" leads class="yarn lg:hidden" />
+    <Yarn run="fall" leads class="yarn max-lg:hidden" />
   </section>
+  <div class="relative">
+    <Knitting />
+    <Tailoring />
+    <Printing />
+    <Ordering />
+    <Customers />
+    <Work />
+    <ContactBar />
+  </div>
 </Page>
 
 <style>
@@ -48,7 +64,6 @@ import Page from "../layouts/Page.astro";
     width: 100%;
     height: 30rem;
     margin-top: 1.5rem;
-    margin-bottom: -6rem;
   }
   @media (min-width: 64rem) {
     .home {

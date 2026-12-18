@@ -6,24 +6,34 @@
 import { directions, hours, phoneLink, phoneText, summary } from "../data/business.ts";
 import { pageList } from "../data/pages.ts";
 import Apple from "./Apple.astro";
+import AppleThread from "./AppleThread.astro";
 import Contact from "./Contact.astro";
+import ThreadLine from "./home/ThreadLine.astro";
 import Logo from "./Logo.astro";
 
 interface Props {
   ask?: boolean;
+  /** Home's thread ends here, by drawing the apple. */
+  thread?: boolean;
 }
-const { ask = true } = Astro.props;
+const { ask = true, thread = false } = Astro.props;
 ---
 
 <footer class="on-dark closing" id="pages">
   <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="curve" aria-hidden="true">
     <path d="M0 12C180 -14 330 8 520 48S860 112 1000 66V100H0Z"></path>
   </svg>
+  {thread && (
+    <>
+      <ThreadLine class="arrive lg:hidden" d="M46.800 0V100" />
+      <ThreadLine class="arrive max-lg:hidden" d="M76.700 0V100" />
+    </>
+  )}
   <div class="red">
     <div class="wrap">
       {ask && (
         <section class="ask">
-          <Apple outline class="big-apple" />
+          {thread ? <AppleThread class="big-apple" /> : <Apple outline class="big-apple" />}
           <h2 class="question">What do you need made?</h2>
           <Contact class="ask-buttons" />
         </section>
@@ -51,6 +61,7 @@ const { ask = true } = Astro.props;
 
 <style>
   .closing {
+    view-timeline: --closing block;
     position: relative;
     color: var(--color-on-brand);
     overflow: clip;
@@ -58,7 +69,7 @@ const { ask = true } = Astro.props;
   .curve {
     display: block;
     width: 100%;
-    height: clamp(3.5rem, 13vw, 14rem);
+    height: var(--size-curve);
     margin-bottom: -1px;
     fill: var(--color-brand);
   }
@@ -70,10 +81,27 @@ const { ask = true } = Astro.props;
     font-size: var(--text-giant);
     line-height: var(--text-giant--line-height);
   }
+  /* The stem is always at the same place across the page, so the thread can meet it. */
   .big-apple {
+    position: relative;
     width: 108vw;
-    max-width: 44rem;
-    margin: 0 0 2.5rem 4vw;
+    max-width: none;
+    margin: 0 0 2.5rem calc(9vw - var(--size-edge));
+  }
+  /* White from the point where the thread crosses the curve. */
+  .arrive {
+    --crossing: 0.3734;
+    top: calc(var(--size-curve) * var(--crossing));
+    left: 0;
+    width: 100%;
+    height: calc(var(--size-curve) * (1 - var(--crossing)) + 0.5rem);
+    stroke: currentColor;
+  }
+  @media (min-width: 40rem) {
+    .big-apple {
+      width: 84vw;
+      margin-left: calc(17.4vw - var(--size-edge));
+    }
   }
   .ask {
     padding-top: 0.5rem;
@@ -110,8 +138,14 @@ const { ask = true } = Astro.props;
   }
 
   @media (min-width: 64rem) {
-    .ask {
+    .red {
       position: relative;
+    }
+    .arrive {
+      --crossing: 0.8839;
+      height: calc(var(--size-curve) * (1 - var(--crossing)));
+    }
+    .ask {
       min-height: 41vw;
       padding-top: 5vw;
     }
@@ -126,10 +160,9 @@ const { ask = true } = Astro.props;
     }
     .big-apple {
       position: absolute;
-      right: -9vw;
+      right: -4vw;
       top: 0;
       width: 42vw;
-      max-width: none;
       margin: 0;
     }
     .foot {

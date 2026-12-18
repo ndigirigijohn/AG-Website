@@ -1,0 +1,174 @@
+---
+/* The thread joins the four steps. Phone: it laces down between the photos. Computer: it runs across. */
+import { inTurn } from "../../lib/thread.ts";
+import Photo from "./Photo.astro";
+import ThreadLine from "./ThreadLine.astro";
+
+const steps = [
+  { photo: "O1", text: "Call or WhatsApp us with what you need." },
+  { photo: "O2", text: "We agree the price by call or WhatsApp, and you approve the design." },
+  { photo: "O3", text: "We make it." },
+  { photo: "O4", text: "You collect." },
+];
+
+const [across] = inTurn([
+  "M36 0C36 90 30 150 110 176C220 210 300 150 360 196C420 244 440 290 540 282C640 274 660 224 712 276C760 326 790 372 880 356C980 340 1010 300 1060 356C1104 404 1140 440 1230 424C1330 406 1404 420 1404 540",
+]);
+/* Phone: from one side to the other, under each step. */
+const [toLeft] = inTurn(["M358.8 0C358.8 92 31.2 48 31.2 140"]);
+const [toRight] = inTurn(["M31.2 0C31.2 92 358.8 48 358.8 140"]);
+---
+
+<section class="ordering">
+  <div class="title">
+    <h2>How ordering works</h2>
+    <ThreadLine class="fill lg:hidden" d="M92 0V100" />
+    <ThreadLine class="fill max-lg:hidden" d="M2.500 0V100" />
+  </div>
+  <div class="steps">
+    <svg viewBox="0 0 1440 540" class="thread thread-shape max-lg:hidden" aria-hidden="true">
+      <path {...across} class="draw"></path>
+    </svg>
+    <ol>
+      {steps.map(({ photo, text }, i) => (
+        <li>
+          <Photo code={photo} class="photo" />
+          <div class="step">
+            <b aria-hidden="true">{i + 1}</b>
+            <p>{text}</p>
+          </div>
+          <ThreadLine
+            class="down lg:hidden"
+            d={i % 2
+              ? "M8 0C8 16 48 14 48 30S8 46 8 64V100"
+              : "M92 0C92 16 52 14 52 30S92 46 92 64V100"}
+          />
+          <svg viewBox="0 0 390 140" class="thread thread-shape over lg:hidden" aria-hidden="true">
+            <path {...(i % 2 ? toRight : toLeft)} class="draw"></path>
+          </svg>
+        </li>
+      ))}
+    </ol>
+    <div class="pay">
+      <p>You can pay by M-Pesa.</p>
+      <ThreadLine class="fill lg:hidden" d="M92 0V100" />
+    </div>
+    <ThreadLine class="after max-lg:hidden" d="M97.500 0V100" />
+  </div>
+</section>
+
+<style>
+  .title,
+  .pay,
+  li {
+    position: relative;
+  }
+  .title {
+    padding: 6rem 14% 2.5rem var(--size-edge);
+  }
+  h2 {
+    font-size: var(--text-menu);
+    line-height: 1;
+    margin-left: -0.04em;
+  }
+  .fill {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  li {
+    --gap: calc(100vw * 140 / 390);
+    padding-bottom: var(--gap);
+  }
+  .photo {
+    position: relative;
+    z-index: 1;
+    width: 62%;
+    aspect-ratio: 4 / 5;
+  }
+  .step {
+    padding: 1.25rem 18% 0 var(--size-edge);
+  }
+  li:nth-child(even) .photo {
+    margin-left: auto;
+  }
+  li:nth-child(even) .step {
+    padding: 1.25rem var(--size-edge) 0 38%;
+  }
+  b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-strong);
+    font-size: var(--text-giant);
+    line-height: 1;
+  }
+  .step p,
+  .pay p {
+    margin-top: 0.25rem;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .down {
+    left: 0;
+    width: 100%;
+    top: 0;
+    height: calc(100% - var(--gap));
+  }
+  .over {
+    bottom: 0;
+  }
+  .pay {
+    padding: 0 18% 5rem var(--size-edge);
+  }
+
+  @media (min-width: 64rem) {
+    .title {
+      padding: 9vw var(--size-edge) 4vw;
+    }
+    h2 {
+      font-size: clamp(4.25rem, 7.4vw, 9rem);
+    }
+    .steps {
+      position: relative;
+    }
+    .thread-shape {
+      top: 0;
+    }
+    ol {
+      display: grid;
+      grid-template-columns: repeat(4, 17%);
+      column-gap: 7%;
+      padding-left: 5%;
+    }
+    li {
+      padding-bottom: 0;
+    }
+    li:nth-child(2) {
+      margin-top: 5.5vw;
+    }
+    li:nth-child(3) {
+      margin-top: 11vw;
+    }
+    li:nth-child(4) {
+      margin-top: 16.5vw;
+    }
+    .photo {
+      width: 100%;
+    }
+    .step,
+    li:nth-child(even) .step {
+      padding: 1.5rem 0 0;
+    }
+    .pay {
+      padding: 0 var(--size-edge) 0 5%;
+      margin-top: 1rem;
+    }
+    .after {
+      --across: calc(100vw * 540 / 1440);
+      top: var(--across);
+      height: calc(100% - var(--across));
+      left: 0;
+      width: 100%;
+    }
+  }
+</style>

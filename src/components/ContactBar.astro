@@ -1,0 +1,37 @@
+---
+/*
+  Phone: Call and WhatsApp within reach of the thumb, between a page's opening and the red
+  panel. The bar sticks to the bottom of the screen inside a track that starts after the
+  opening and ends under the red panel, which then slides over it. So it needs no script.
+*/
+import Contact from "./Contact.astro";
+---
+
+<div class="track">
+  <div class="bar"><Contact slim /></div>
+</div>
+
+<style>
+  .track {
+    position: absolute;
+    z-index: 5;
+    inset: 0 0 calc(-7rem - var(--size-curve) - env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .bar {
+    position: sticky;
+    bottom: 0;
+    padding: 0.625rem var(--size-edge) calc(0.625rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-line);
+    background: var(--color-bg);
+    pointer-events: auto;
+  }
+  @media (min-width: 64rem) {
+    .track {
+      display: none;
+    }
+  }
+</style>

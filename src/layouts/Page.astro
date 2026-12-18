@@ -13,10 +13,12 @@ interface Props {
   page: Page;
   /** The red panel's question and buttons. */
   ask?: boolean;
+  /** The red thread arrives at the red panel and draws the apple. */
+  thread?: boolean;
   /** Pages that should never be listed, such as Page not found. */
   hidden?: boolean;
 }
-const { page, ask = true, hidden = false } = Astro.props;
+const { page, ask = true, thread = false, hidden = false } = Astro.props;
 
 const address = (path: string) => new URL(path, Astro.site).href;
 const preview = address("/link-preview.jpg");
@@ -93,10 +95,10 @@ const facts = {
   <body>
     <a href="#main" class="skip">Skip to content</a>
     <Header path={page.path} />
-    <main id="main">
+    <main id="main" class="isolate">
       <slot />
     </main>
-    <Closing ask={ask} />
+    <Closing ask={ask} thread={thread} />
   </body>
 </html>
 
