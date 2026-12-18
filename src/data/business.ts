@@ -18,6 +18,11 @@ export const business = {
   town: { value: "Nairobi", confirmed: false },
   /** Where the workshop is, for anyone coming to it, and for maps. */
   workshop: { value: { town: "Ruiru", area: "OJ" }, confirmed: false },
+  /** Opens the workshop in Google Maps. A search for the area for now: the real pin replaces it. */
+  map: {
+    value: "https://www.google.com/maps/search/?api=1&query=OJ%2C%20Ruiru%2C%20Kenya",
+    confirmed: false,
+  },
   hours: {
     value: {
       text: "Monday to Saturday, 8am to 6pm",
@@ -37,10 +42,11 @@ export const workshop = business.workshop.value;
 export const directions = `${workshop.town}, ${workshop.area}`;
 /** In a sentence: "in Nairobi, with a workshop in Ruiru, OJ". */
 export const place = `${town}, with a workshop in ${directions}`;
+export const mapLink = business.map.value;
 export const hours = business.hours.value;
 
 /** One sentence that says who, what and where. It's in the footer of every page. */
-export const summary = `${name} is a uniform and printing business in ${place}. We knit, sew, embroider and print everything ourselves.`;
+export const summary = `${name} is a uniform and printing business in ${place}. We knit, sew, embroider and print.`;
 
 /** The way people in Kenya read and dial a number: 0721 767 044. */
 export const phoneText = `0${business.phone.value.slice(3)}`.replace(

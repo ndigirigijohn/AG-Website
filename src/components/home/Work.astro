@@ -1,0 +1,149 @@
+---
+/* The thread goes behind the photos, shows between them, and heads for the red panel. */
+import { pages } from "../../data/pages.ts";
+import { inTurn } from "../../lib/thread.ts";
+import Photo from "./Photo.astro";
+import ThreadLine from "./ThreadLine.astro";
+
+const [down] = inTurn([
+  "M358.800 0C358.800 120 340 250 300 330C262 404 60 420 38 520C16 640 70 700 160 760C260 826 350 800 350 900C350 990 200 1040 130 1110C80 1160 40 1180 40 1270",
+]);
+const [across] = inTurn([
+  "M1404 0C1404 160 1330 240 1180 250C1020 260 960 120 860 190C760 260 800 470 680 500C560 530 500 330 400 420C320 500 420 660 620 690C820 720 1104 720 1104 900",
+]);
+---
+
+<section class="work">
+  <div class="title">
+    <h2>{pages.work.label}</h2>
+    <ThreadLine class="fill lg:hidden" d="M92 0V100" />
+    <ThreadLine class="fill max-lg:hidden" d="M97.500 0V100" />
+  </div>
+  <div class="photos">
+    <svg viewBox="0 0 390 1270" class="thread thread-shape lg:hidden" aria-hidden="true">
+      <path {...down} class="draw"></path>
+    </svg>
+    <svg viewBox="0 0 1440 900" class="thread thread-shape max-lg:hidden" aria-hidden="true">
+      <path {...across} class="draw"></path>
+    </svg>
+    <Photo code="W1" class="photo" />
+    <Photo code="W2" class="photo" />
+    <Photo code="W3" class="photo" />
+  </div>
+  <div class="more">
+    <a href={pages.work.path} class="link">See more</a>
+  </div>
+  <ThreadLine class="end lg:hidden" d="M10.256 0C10.256 50 46.800 30 46.800 100" />
+  <ThreadLine class="end max-lg:hidden" d="M76.667 0V100" />
+</section>
+
+<style>
+  .work {
+    --end: 11rem;
+    position: relative;
+    padding-bottom: var(--end);
+  }
+  .title {
+    position: relative;
+    padding: 3rem 13% 2.5rem var(--size-edge);
+  }
+  h2 {
+    font-size: var(--text-menu);
+    line-height: 1;
+    margin-left: -0.04em;
+  }
+  .fill {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .photos {
+    position: relative;
+    height: calc(100vw * 1270 / 390);
+  }
+  .thread-shape {
+    top: 0;
+  }
+  .photo {
+    position: absolute;
+  }
+  .photo:nth-of-type(1) {
+    top: 0;
+    left: 0;
+    width: 74%;
+    height: 34%;
+  }
+  .photo:nth-of-type(2) {
+    top: 39%;
+    right: 0;
+    width: 66%;
+    height: 24%;
+  }
+  .photo:nth-of-type(3) {
+    top: 68%;
+    left: 18%;
+    width: 70%;
+    height: 28%;
+  }
+  .more {
+    position: absolute;
+    right: var(--size-edge);
+    bottom: calc(var(--end) - 3.5rem);
+  }
+  .more .link {
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-size: var(--text-lead);
+    font-weight: var(--font-weight-strong);
+  }
+  /* Down to the point on the red panel's curve where the thread turns white. */
+  .end {
+    --under: calc(var(--size-curve) * 0.3734);
+    left: 0;
+    bottom: calc(var(--under) * -1);
+    width: 100%;
+    height: calc(var(--end) + var(--under));
+  }
+
+  @media (min-width: 64rem) {
+    .work {
+      --end: 8vw;
+    }
+    .title {
+      padding: 4vw var(--size-edge) 4vw;
+    }
+    h2 {
+      font-size: clamp(4.25rem, 7.4vw, 9rem);
+    }
+    .photos {
+      height: calc(100vw * 900 / 1440);
+    }
+    .photo:nth-of-type(1) {
+      top: 18%;
+      left: 5%;
+      width: 30%;
+      height: 62%;
+    }
+    .photo:nth-of-type(2) {
+      top: 0;
+      left: 41%;
+      width: 20%;
+      height: 42%;
+    }
+    .photo:nth-of-type(3) {
+      top: 12%;
+      right: 0;
+      left: auto;
+      width: 32%;
+      height: 66%;
+    }
+    .more {
+      right: auto;
+      left: 41%;
+      bottom: calc(var(--end) + 4vw);
+    }
+    .end {
+      --under: calc(var(--size-curve) * 0.8839);
+    }
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+/* Loose yarn becomes knitting: one lazy loop, then three rows through a faint piece of cloth. */
+import {
+  type Fabric,
+  inTurn,
+  knitCrossings,
+  knitRow,
+  knitTurn,
+  rowBase,
+} from "../../lib/thread.ts";
+import Photo from "./Photo.astro";
+import ThreadLine from "./ThreadLine.astro";
+
+interface Piece {
+  name: string;
+  viewBox: string;
+  fabric: Fabric;
+  /** The faint cloth: its rows, and how far it runs. */
+  cloth: { rows: number[]; stitches: number };
+  /** The stitches the thread knits, and which way the first row goes. */
+  from: number;
+  to: number;
+  /** From the yarn to the first row, and from the last row to the line below. */
+  start: (base: number) => string;
+  finish: (base: number) => string;
+}
+
+const pieces: Piece[] = [
+  {
+    name: "phone lg:hidden",
+    viewBox: "0 0 390 340",
+    fabric: { x: 0, y: 165, stitch: 65 },
+    cloth: { rows: [0, 1, 2, 3], stitches: 6 },
+    from: 1,
+    to: 5,
+    start: (y) =>
+      `M210.7 0C226 40 190 78 140 70C95 62 92 18 128 20C165 22 150 92 92 100C44 107 26 140 28 172C30 ${y} 45 ${y} 65 ${y}`,
+    finish: (y) => `M325 ${y}C349 ${y} 358.800 ${y + 14} 358.800 340`,
+  },
+  {
+    name: "wide max-lg:hidden",
+    viewBox: "0 0 1440 470",
+    fabric: { x: 800, y: 215, stitch: 96 },
+    cloth: { rows: [0, 1, 2, 3], stitches: 7 },
+    from: 6,
+    to: 0,
+    start: (y) =>
+      `M1155 0C1188 72 1270 124 1328 100C1372 80 1354 30 1316 38C1272 48 1290 124 1362 146C1440 170 1440 ${y} 1376 ${y}`,
+    finish: (y) => `M800 ${y}C764 ${y} 741.600 ${y + 16} 741.600 470`,
+  },
+];
+
+const drawings = pieces.map(({ fabric, cloth, from, to, start, finish, ...piece }) => {
+  const right = to > from ? 1 : -1;
+  const [start0, row0, turn0, row1, turn1, row2, finish2] = inTurn([
+    start(rowBase(fabric, 0)),
+    knitRow(fabric, 0, from, to),
+    knitTurn(fabric, 0, to, right),
+    knitRow(fabric, 1, to, from),
+    knitTurn(fabric, 1, from, -right as 1 | -1),
+    knitRow(fabric, 2, from, to),
+    finish(rowBase(fabric, 2)),
+  ]);
+  const rows = cloth.rows.map((row) => ({
+    cloth: knitRow(fabric, row, 0, cloth.stitches),
+    red: [row0, row1, row2][row],
+    last: row === cloth.rows.at(-1),
+  }));
+  return {
+    ...piece,
+    rows,
+    crossings: knitCrossings(fabric, cloth.rows, cloth.stitches),
+    plain: [start0, turn0, turn1, finish2],
+  };
+});
+---
+
+<section class="knitting">
+  {drawings.map(({ name, viewBox, rows, crossings, plain }, n) => (
+    <svg {viewBox} class:list={["thread thread-shape fabric", name]} aria-hidden="true">
+      <clipPath id={`over-${n}`}>{crossings.map((box) => <rect {...box} />)}</clipPath>
+      {/* Each row lies over the one above, then the places where it should pass behind are drawn again. */}
+      {[rows, rows.toReversed()].map((layer, i) => (
+        <g clip-path={i ? `url(#over-${n})` : undefined}>
+          {layer.map(({ cloth, red, last }) => (
+            <>
+              <path d={cloth} class="gap" />
+              <path d={cloth} class:list={["cloth", { last }]} />
+              {red && <path {...red} class="draw" />}
+            </>
+          ))}
+        </g>
+      ))}
+      {plain.map((dash) => <path {...dash} class="draw" />)}
+    </svg>
+  ))}
+
+  <Photo code="K1" class="photo" />
+  <div class="words">
+    <h2>Knitting</h2>
+    <p>School sweaters, marvins and leg warmers, in your colours.</p>
+    <a href="/services#knitting" class="link">See what we knit</a>
+  </div>
+  <ThreadLine class="beside lg:hidden" d="M92 0C92 22 89 30 89 46S92 74 92 100" />
+  <ThreadLine class="beside max-lg:hidden" d="M51.5 0C51.5 30 50 40 50 58S51.5 82 51.5 100" />
+</section>
+
+<style>
+  .knitting {
+    --fabric: calc(100vw * 340 / 390);
+    --after: 25vh;
+    position: relative;
+    padding-top: var(--fabric);
+    padding-bottom: 6rem;
+  }
+  .fabric {
+    top: 0;
+    --from: -15vh;
+    --to: var(--after);
+  }
+  .gap {
+    stroke: var(--color-bg);
+    stroke-width: calc(8 * var(--px));
+  }
+  .cloth {
+    stroke: var(--color-line);
+    stroke-width: calc(2 * var(--px));
+  }
+  .last {
+    stroke-opacity: 0.5;
+  }
+  .beside {
+    top: var(--fabric);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--fabric));
+    --from: var(--after);
+  }
+  .photo {
+    width: 82%;
+    aspect-ratio: 4 / 5;
+  }
+  .words {
+    position: relative;
+    margin-top: -0.2rem;
+    padding: 1.5rem 22% 0 var(--size-edge);
+  }
+
+  @media (min-width: 64rem) {
+    .knitting {
+      /* The yarn comes down this far past the opening. */
+      --yarn: 12rem;
+      --fabric: calc(var(--yarn) + 100vw * 470 / 1440);
+      padding-top: 6rem;
+      padding-bottom: 5vw;
+    }
+    .fabric {
+      top: var(--yarn);
+    }
+    .photo {
+      position: absolute;
+      top: 6rem;
+      width: 46%;
+    }
+    .words {
+      margin: calc(var(--fabric) - 6rem) 0 0 56%;
+      padding: 2vw var(--size-edge) 0 0;
+      min-height: 26vw;
+    }
+  }
+</style>

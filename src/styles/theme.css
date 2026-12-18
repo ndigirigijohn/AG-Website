@@ -63,10 +63,13 @@
 
   /* Space and shape */
   --spacing: 0.25rem;
-  --container-page: 112rem;
+  --container-page: 160rem;
   --size-edge: clamp(1.25rem, 5vw, 6rem);
   --size-button: 3.75rem;
   --radius-button: 14px;
+  --size-thread: 4px;
+  /* The sweeping top edge of the red panel. */
+  --size-curve: clamp(3.5rem, 13vw, 14rem);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);

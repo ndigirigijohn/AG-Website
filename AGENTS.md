@@ -34,7 +34,9 @@ SITE_URL=https://… pnpm build:live   # the only build search engines may list
 
 - `src/data`: one place each for the business details (`business.ts`), page addresses and titles (`pages.ts`), what we make (`services.ts`), the WhatsApp messages (`messages.ts`) and the photo list (`photos.ts`). Pages read these, and never repeat a number, an address or a message.
 - `src/layouts/Page.astro`: the frame of every page, with its title, link preview and business facts for search.
-- `src/components`: the header and menu, the red panel (`Closing.astro`), the Call and WhatsApp pair (`Contact.astro`), the opening of an inner page, the yarn and the logo. `logo-paths.ts` is the logo's drawing.
+- `src/components`: the header and menu, the red panel (`Closing.astro`), the Call and WhatsApp pair (`Contact.astro`), the phone's contact bar, the opening of an inner page, the yarn and the logo. `logo-paths.ts` is the logo's drawing.
+- `src/components/home`: Home's sections, each with its own length of the red thread.
+- `src/styles/thread.css`: how the thread is drawn on scroll, and the rules for joining its pieces. Read it before moving or adding one. `src/lib/thread.ts` works out the loops and stitches.
 - `src/styles/theme.css`: every colour, type size and timing. `global.css`: fonts, buttons and links.
 - `src/lib/live-check.ts`: what stops a live build.
 - `src/assets/photos`: photos, named as in docs/plan.md, section 6.

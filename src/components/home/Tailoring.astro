@@ -1,0 +1,124 @@
+---
+/*
+  Thread becomes a seam: it goes under the edge of the photo, comes up as stitches along
+  the photo's curved cut, and leaves as plain thread again.
+*/
+import { inTurn } from "../../lib/thread.ts";
+import Photo from "./Photo.astro";
+import ThreadLine from "./ThreadLine.astro";
+
+const pieces = [
+  {
+    name: "phone lg:hidden",
+    width: 390,
+    height: 520,
+    cut: "M390 34C306 36 262 92 178 98C104 104 70 148 70 226V520H390Z",
+    path: [
+      "M358.800 0L358.800 36",
+      "M356 50C304 64 254 106 182 111C118 116 83 154 83 226L83 426",
+      "M83 440C83 476 31.200 462 31.200 520",
+    ],
+  },
+  {
+    name: "wide max-lg:hidden",
+    width: 1440,
+    height: 900,
+    cut: "M682 60C674 250 846 396 799 590C774 690 702 776 692 900H1440V60Z",
+    path: [
+      "M741.600 0L741.600 58",
+      "M741 78C712 78 700 96 698 134C690 300 862 396 817 592C796 686 724 776 716 880",
+      "M718 892L720 900",
+    ],
+  },
+].map(({ path, ...piece }) => ({ ...piece, dashes: inTurn(path) }));
+---
+
+<section class="tailoring">
+  <div class="cloth">
+    {pieces.map(({ name, width, height, cut, dashes: [arrive, seam, leave] }, n) => (
+      <>
+        <svg width="0" height="0" class="absolute" aria-hidden="true">
+          <clipPath id={`cut-${n}`} clipPathUnits="objectBoundingBox">
+            <path d={cut} transform={`scale(${1 / width} ${1 / height})`} />
+          </clipPath>
+        </svg>
+        <svg viewBox={`0 0 ${width} ${height}`} class:list={["thread thread-shape", name]} aria-hidden="true">
+          {/* A dashed line can't draw itself, so a plain one uncovers it. */}
+          <mask id={`seam-${n}`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+            <path {...seam} class="draw uncover" />
+          </mask>
+          <path {...arrive} class="draw" />
+          <path d={seam?.d} class="stitches" mask={`url(#seam-${n})`} />
+          <path {...leave} class="draw" />
+        </svg>
+      </>
+    ))}
+    <Photo code="S1" class="photo" />
+  </div>
+  <div class="words">
+    <h2>Tailoring</h2>
+    <p>Staff uniforms, dust coats, overalls, shirts, skirts and trousers.</p>
+    <a href="/services#tailoring" class="link">See what we sew</a>
+  </div>
+  <ThreadLine class="beside lg:hidden" d="M8 0C8 25 11 30 11 50S8 75 8 100" />
+</section>
+
+<style>
+  .tailoring {
+    --cloth: calc(100vw * 520 / 390);
+    --after: 10vh;
+    position: relative;
+    padding-bottom: 6rem;
+  }
+  .cloth {
+    position: relative;
+    height: var(--cloth);
+  }
+  .photo {
+    height: 100%;
+    clip-path: url("#cut-0");
+  }
+  .thread-shape {
+    z-index: 1;
+    --to: var(--after);
+  }
+  .stitches {
+    stroke-width: calc(4.5 * var(--px));
+    stroke-dasharray: 13 9;
+  }
+  .uncover {
+    stroke: white;
+    stroke-width: 12;
+  }
+  .words {
+    padding: 1.5rem var(--size-edge) 0 18%;
+  }
+  .beside {
+    top: var(--cloth);
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--cloth));
+    --from: var(--after);
+  }
+
+  @media (min-width: 64rem) {
+    .tailoring {
+      --cloth: calc(100vw * 900 / 1440);
+      --after: 0vh;
+      padding-bottom: 0;
+    }
+    .photo {
+      clip-path: url("#cut-1");
+    }
+    .stitches {
+      stroke-dasharray: 20 13;
+    }
+    .words {
+      position: absolute;
+      top: 18vw;
+      left: 0;
+      width: 44%;
+      padding: 0 0 0 var(--size-edge);
+    }
+  }
+</style>

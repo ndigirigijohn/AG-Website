@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./theme.css";
+@import "./thread.css";
 
 /* Fonts, served from the site. The fallbacks are sized to match, so text doesn't jump. */
 @font-face {
@@ -106,6 +107,9 @@
       transform var(--duration-tap) var(--ease-standard),
       background-color var(--duration-quick) var(--ease-standard);
   }
+  .slim .btn {
+    min-height: 3.25rem;
+  }
   .btn:active {
     transform: scale(0.97);
   }
@@ -137,6 +141,40 @@
     .btn {
       padding-inline: 2rem;
     }
+  }
+
+  /* The words of a section on Home: a large heading, a line or two, and a link. */
+  .words > h2 {
+    font-size: var(--text-giant);
+    line-height: var(--text-giant--line-height);
+    margin-left: -0.05em;
+  }
+  .words > p {
+    margin-top: 1.25rem;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    max-width: 32rem;
+  }
+  .words > .link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding-block: 0.75rem;
+    font-weight: var(--font-weight-strong);
+  }
+  @media (min-width: 64rem) {
+    .words > h2 {
+      font-size: clamp(5rem, 8.4vw, 10rem);
+    }
+    .words > p {
+      margin-top: 2rem;
+    }
+  }
+
+  /* The yarn's layers, one over the other. Here, so a page can hide it at some sizes. */
+  .yarns {
+    display: grid;
+    grid-template: 100% / 100%;
+    pointer-events: none;
   }
 
   /* Links in text. The line is always there, so nobody has to hover to find them. */

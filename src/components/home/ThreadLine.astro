@@ -1,0 +1,15 @@
+---
+/*
+  A plain length of thread that stretches to fill its box: points are percentages of it.
+  It must always run downwards, because it's uncovered from the top.
+*/
+interface Props {
+  d: string;
+  class?: string;
+}
+const { d, class: className, ...rest } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" class:list={["thread thread-line", className]} aria-hidden="true" {...rest}>
+  <path {d} vector-effect="non-scaling-stroke"></path>
+</svg>

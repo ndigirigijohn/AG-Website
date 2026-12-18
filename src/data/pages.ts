@@ -20,7 +20,7 @@ export const pages = {
     label: "Home",
     title: `Uniforms, embroidery and printing in ${town} | ${name}`,
     previewTitle: `${name}: uniforms, embroidery and printing in ${town}`,
-    description: `We knit, sew, embroider and print in our own workshop in ${town}: school sweaters, staff uniforms, branded T-shirts, banners and stickers. A few items or bulk.`,
+    description: `We knit, sew, embroider and print in our workshop in ${town}: school sweaters, staff uniforms, branded T-shirts, banners and stickers. A few items or bulk.`,
   },
   services: {
     path: "/services",
@@ -41,7 +41,7 @@ export const pages = {
     label: "About",
     title: `Our workshop and machines in ${workshop.town}, ${town} | ${name}`,
     previewTitle: `${name}: our workshop`,
-    description: `Knitting, sewing, embroidery and printing machines under one roof. We're in ${place}, and we do all the work ourselves.`,
+    description: `Knitting, sewing, embroidery and printing machines under one roof. We're in ${place}.`,
   },
   contact: {
     path: "/contact",

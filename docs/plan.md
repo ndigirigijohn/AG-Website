@@ -26,7 +26,7 @@ Many customers will simply call and get every answer from a person, so the site 
 
 ## 2. The idea: one thread
 
-**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then embroidery, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
+**From yarn to finished product, under one roof,** told by a single red thread that draws itself as you scroll. It starts as loose yarn, becomes knitted loops, then a sewn seam, then an embroidered badge, and ends by drawing the apple beside the last buttons. It turns white where it enters the red panel, so it still shows.
 
 **From the current brand, we take:**
 - the logo's single drawn line, which becomes the thread
@@ -62,7 +62,13 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 - **Space:** one idea per screen on a phone.
 - **Motion:** only the thread moves, tied to the scroll. Buttons respond to a press. Nothing fades or flies in.
   - Browsers that can't draw it on scroll, and people who ask for less motion, see it finished.
-- **The thread in practice:** each section draws its own length of thread, and the lengths meet at fixed points on the section edges. Sections can then change height, or move, without breaking it. It never runs behind text people need to read. The loops and stitches are fixed shapes joined by plain lines that stretch, so nothing looks distorted. The seam is uncovered by a mask, because a dashed line can't draw itself.
+- **The thread in practice:**
+  - **One rule for the motion:** the end of the thread stays about 70% of the way down the screen, just ahead of what's being read. It stops when the scroll stops, and goes back when it goes back. Loops, the badge and the apple take more scroll than their height, so they don't race.
+  - **Joins:** each section draws its own length of thread, and the lengths meet at fixed points on the section edges. Sections can then change height, or move, without breaking it.
+  - **It never runs behind text** people need to read. It may go behind photos, and shows between them.
+  - **Two kinds of piece:** the loops, the stitches and the apple are fixed shapes, drawn along their length. The plain lines between them stretch, and are uncovered from the top down.
+  - **The apple** is the logo's own shape, uncovered along its lines, so the finished one is exactly the logo.
+  - **Sections 5 to 7 are calm** on purpose, so the apple stands out.
 
 ### Wording
 
@@ -99,27 +105,27 @@ For the same reason, the Apple Graphics logo stays out of the main photos.
 
 | # | Section | Wording | Phone | Computer |
 |---|---|---|---|---|
-| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our own workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the photo running off the bottom. The buttons show without scrolling. | Type on the left across half the screen, photo running off the top, right and bottom |
-| 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | Photo edge to edge, the word set large across its lower edge | Photo off the left edge, words right |
-| 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | The same, with a curved cut | Photo off the right edge, words left |
-| 4 | **Printing** | We put your logo on clothes, flasks, banners and stickers. | The scale jump: the banner fills the screen | The banner spans the full width |
-| 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. / You can pay by M-Pesa. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
+| 1 | **Opening** | **From yarn to finished product, under one roof.** / We knit, sew, embroider and print in our workshop in [town]: uniforms, branded wear, banners and stickers. Order a few items or in bulk. / *WhatsApp us* · *Call us* | Headline and buttons first, then the yarn. The buttons show without scrolling. | Type on the left across half the screen, the yarn coming down the right |
+| 2 | **Knitting** | School sweaters, marvins and leg warmers, in your colours. | The knitting across the full width, then the photo off the left edge, then the words | Photo off the left edge, the knitting and words right |
+| 3 | **Tailoring** | Staff uniforms, dust coats, overalls, shirts, skirts and trousers. | Photo off the right edge with a curved cut, stitched along it, then the words | Photo off the right edge with a curved cut, stitched along it, words left |
+| 4 | **Printing and embroidery** | We put your logo on clothes, flasks, banners and stickers. | The badge, the words, then the scale jump: the banner fills the screen | The badge left, words right, then the banner across the full width |
+| 5 | **How ordering works** | 1 Call or WhatsApp us with what you need. 2 We agree the price by call or WhatsApp, and you approve the design. 3 We make it. 4 You collect. | Four photos down the page, joined by the thread | Four photos across, stepped downwards, joined by the thread |
 | 6 | **Who we make for** | **Companies:** workwear, branded clothing and banners. / **Schools:** sweaters and uniforms in your colours. / **Individuals:** small orders are welcome. | Three very large lines, each opening its own message | The same, across the full width |
 | 7 | **Our work** | *See more* | Three photos, offset left and right | Three photos at different sizes and heights |
 | 8 | **Red panel** | **What do you need made?** | The apple draws above the buttons | The apple draws beside them |
 
-Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, embroidery in 4, a plain line from 5 to 7, the apple in 8.
+Each of sections 2 to 4 links to its part of Services. The thread runs through all of them: loose yarn in 1, loops in 2, a seam in 3, an embroidered badge in 4, a plain line from 5 to 7, the apple in 8.
 
 **Customers we serve** goes between 6 and 7 once there are names we have permission to show. Until then the section isn't there at all.
 
 ### Services: "What we make"
 
-**Its job:** let someone find their item and ask for a price in two taps.
+**Its job:** let someone find their item, see that we make it, and ask for a price.
 
-- **Opening:** **What we make** / Tap an item to ask for a price on WhatsApp, or call us.
+- **Opening:** **What we make** / Find what you need, then WhatsApp us or call for a price.
 - **Jump links:** Knitting, Tailoring, Printing, Banners. They stay at the top while scrolling.
-- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. A tap opens WhatsApp with that item filled in. Two across on a phone, four on a computer.
-- **At the end of each group:** *Need something else? Ask us.*
+- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. Two across on a phone, four on a computer.
+- **One link per group:** *WhatsApp us about knitting*, underlined like the links on Home. Black buttons are kept for the main Call and WhatsApp pair. The items themselves aren't links, so nobody leaves the site while they're still looking.
 
 | Group | Items |
 |---|---|
@@ -164,7 +170,7 @@ Each group has its own address, such as `/services#knitting`, so a link or a sea
 
 - **Opening:** **Contact us** and the phone number, very large; a tap calls it.
 - WhatsApp, with a general message.
-- Location with a photo of the entrance, so it's easy to spot, and *Open in Google Maps* (a link, not an embedded map).
+- Location with a photo of the entrance, so it's easy to spot, and *Open in Google Maps* (a link, not an embedded map). The link is in the footer too, so it's on every page.
 - Opening hours.
 - *Download our catalogue,* with the file size.
 
@@ -174,15 +180,15 @@ Each group has its own address, such as `/services#knitting`, so a link or a sea
 
 ## 5. Calls and messages
 
-**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where a tap on an item opens WhatsApp, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
+**Call and WhatsApp are equal.** Wherever one is offered as a button, the other sits beside it at the same size. Where a link opens WhatsApp for a group or a photo, calling is still one tap away: in the contact bar on a phone, and in the top bar on a computer. Wording never assumes one over the other, and the number is always visible as text on Contact and in the footer. There are no forms.
 
 A WhatsApp button opens with the message started. It's kept to a line or two, so people send it as it is; the details come out in the chat.
 
 | Where | Message |
 |---|---|
-| **Knitting and tailoring items** | Hi, I saw your website. I'd like a quote for **school sweaters**.<br>Quantity:<br>Colours: |
-| **Printing and embroidery** | Hi, I saw your website. I'd like a quote for **branded T-shirts and polos**.<br>Quantity: |
-| **Banners and stickers** | Hi, I saw your website. I'd like a quote for **a banner**.<br>Size:<br>Quantity: |
+| **Knitting, Tailoring** | Hi, I saw your website. I'd like a quote for **knitwear**.<br>Item:<br>Quantity:<br>Colours: |
+| **Printing and embroidery** | Hi, I saw your website. I'd like a quote for **printing or embroidery**.<br>Item:<br>Quantity: |
+| **Banners and stickers** | Hi, I saw your website. I'd like a quote for **a banner or stickers**.<br>Item:<br>Size:<br>Quantity: |
 | **Companies** | Hi, I saw your website. I'd like a quote for **our company**.<br>We need: |
 | **Schools** | Hi, I saw your website. I'd like a quote for **our school**.<br>We need: |
 | **Individuals, the opening, the contact bar and the red panel** | Hi, I saw your website. I'd like a quote.<br>I need: |
@@ -216,7 +222,7 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 
 | Code | Photo | Used in | Shape |
 |---|---|---|---|
-| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Home opening, link preview | 4:5, with space to crop to 16:9 |
+| **H1** | Navy sweater under the embroidery needle, a simple crest half stitched in red, the thread trailing out of the bottom of the frame | Link preview, and perhaps Home, Printing and embroidery | 4:5, with space to crop to 16:9 |
 | **K1** | Knitted loops very close, with a cone of yarn behind | Home, Knitting | 4:5 |
 | **S1** | A seam being sewn on heavy cotton, the needle and a hand | Home, Tailoring | 4:5 |
 | **P1** | A wide banner coming off the large-format printer | Home, Printing | 16:9 |
@@ -262,7 +268,7 @@ Addresses and titles, settled in the first session. Titles start with what peopl
 
 The sessions, progress and placeholders are in [tracker.md](tracker.md).
 
-**Left off the site for now,** because they'd raise questions better answered on a call: deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
+**Left off the site for now,** because they'd raise questions better answered on a call: how to pay, deposits, delivery, turnaround times, tax invoices, signs, and flame-resistant or other protective wear. Any of them can be added later if the owners want it.
 
 **The catalogue:** correct "name resistance" to "flame resistance" in the Industrial Uniform section, to match its products page. The download is part of the site from the start, as one file that's easy to replace. If the owners say the flame-resistant claim is wrong, a corrected file takes its place. Use the compressed copy (under 3 MB) for the download. Its cover says 2026.
 
@@ -286,4 +292,8 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | The site can move to any host | The preview host is temporary; the security rules are in one file and the rest is plain files |
 | 2026-12-18 | The business is "in Nairobi, with a workshop in Ruiru, OJ" | Companies further away think of Nairobi and its outskirts as Nairobi; someone walking in needs the exact place. Contact and the footer name the workshop on its own |
 | 2026-12-18 | Home's headline ends in "finished product", not "your logo" or "finished uniform" | They make far more than uniforms, and not everything carries a logo |
+| 2026-12-18 | No photo in Home's opening: the yarn stays | It's much of what makes the opening work, and the thread starts from it. H1 may go beside the badge in section 4 instead |
+| 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
+| 2026-12-18 | On Services, one WhatsApp link per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
+| 2026-12-18 | Payment methods stay off the site | People here expect M-Pesa, so saying it tells them nothing. The paybill number comes from the owners with the agreed price |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |
