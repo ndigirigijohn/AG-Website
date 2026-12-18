@@ -1,0 +1,21 @@
+/*
+  The WhatsApp messages (docs/plan.md, section 5). Short, so people send them as they are.
+  Every one says it came from the website, which is how we count them.
+*/
+import { business } from "./business.ts";
+
+const whatsapp = (...lines: string[]) =>
+  `https://wa.me/${business.whatsapp.value}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+/** The opening, the contact bar, the red panel, and individuals. */
+export const askGeneral = whatsapp("Hi, I saw your website. I'd like a quote.", "I need: ");
+
+/** Contact. */
+export const askQuestion = whatsapp("Hi, I saw your website and I have a question.");
+
+/** An item on Services, with the details its group needs for a price. */
+export const askForItem = (ask: string, details: string[]) =>
+  whatsapp(
+    `Hi, I saw your website. I'd like a quote for ${ask}.`,
+    ...details.map((detail) => `${detail}: `),
+  );

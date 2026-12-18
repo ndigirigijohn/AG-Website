@@ -1,0 +1,59 @@
+---
+/*
+  Loose yarn: the catalogue's flowing background lines, very faint, with one red strand.
+  The shape stretches to fill its box; the strands keep their thickness.
+*/
+interface Props {
+  /** `fall` comes down the page, `cross` runs across it, `sweep` comes in from the right and turns down. */
+  run: "fall" | "cross" | "sweep";
+  class?: string;
+}
+const { run, class: className, ...rest } = Astro.props;
+
+const strands = 13;
+const red = 8;
+
+// Each shape is its first and last strand; the ones between are spaced evenly.
+const shapes = {
+  fall: [
+    [330, -20, 250, 260, 760, 330, 560, 560, 60, 800, 150, 1020],
+    [1074, -20, 850, 260, 1024, 330, 920, 560, 540, 800, 774, 1020],
+  ],
+  cross: [
+    [-20, 420, 220, 180, 330, 690, 540, 470, 800, 40, 1020, 120],
+    [-20, 948, 220, 780, 330, 906, 540, 758, 800, 448, 1020, 840],
+  ],
+  sweep: [
+    [1020, 20, 480, -40, -60, 330, 260, 560, 60, 860, 60, 1020],
+    [1020, 470, 900, 430, 760, 560, 850, 700, 640, 900, 800, 1020],
+  ],
+};
+const [first, last] = shapes[run] as [number[], number[]];
+const paths = Array.from({ length: strands }, (_, i) => {
+  const p = first.map((from, n) =>
+    Math.round(from + ((last[n] ?? from) - from) * (i / (strands - 1))),
+  );
+  return `M${p.slice(0, 2)}C${p.slice(2, 8)}S${p.slice(8)}`;
+});
+---
+
+<svg
+  viewBox="0 0 1000 1000"
+  preserveAspectRatio="none"
+  fill="none"
+  stroke-width="2"
+  class:list={["pointer-events-none", className]}
+  aria-hidden="true"
+  {...rest}
+>
+  {paths.map((d, i) => (
+    <path d={d} class={i === red ? "stroke-brand yarn-red" : "stroke-line"} vector-effect="non-scaling-stroke" />
+  ))}
+</svg>
+
+<style>
+  .yarn-red {
+    stroke-width: 4px;
+    stroke-linecap: round;
+  }
+</style>

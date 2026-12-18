@@ -1,0 +1,115 @@
+---
+/* Every page: the head (title, description, link preview), the header, the content, the red panel. */
+import inter from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+import poppins from "@fontsource/poppins/files/poppins-latin-600-normal.woff2?url";
+import Closing from "../components/Closing.astro";
+import Header from "../components/Header.astro";
+import { business, hours, name, summary, town } from "../data/business.ts";
+import type { Page } from "../data/pages.ts";
+import { groups } from "../data/services.ts";
+import "../styles/global.css";
+
+interface Props {
+  page: Page;
+  /** The red panel's question and buttons. */
+  ask?: boolean;
+  /** Pages that should never be listed, such as Page not found. */
+  hidden?: boolean;
+}
+const { page, ask = true, hidden = false } = Astro.props;
+
+const address = (path: string) => new URL(path, Astro.site).href;
+const preview = address("/link-preview.jpg");
+const listed = import.meta.env.LIVE && !hidden;
+
+/* The business details in the form search engines and assistants read. */
+const facts = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": address("/#business"),
+  name,
+  description: summary,
+  url: address("/"),
+  logo: address("/apple-touch-icon.png"),
+  image: preview,
+  telephone: `+${business.phone.value}`,
+  address: { "@type": "PostalAddress", addressLocality: town, addressCountry: "KE" },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: hours.days,
+    opens: hours.opens,
+    closes: hours.closes,
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "What we make",
+    itemListElement: groups.map((group) => ({
+      "@type": "OfferCatalog",
+      name: group.title,
+      url: address(`/services#${group.id}`),
+      itemListElement: group.items.map((item) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Product", name: item.name, description: item.note },
+      })),
+    })),
+  },
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {!listed && <meta name="robots" content="noindex" />}
+    {!hidden && <link rel="canonical" href={address(page.path)} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={page.previewTitle} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={address(page.path)} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#faf7f2" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={poppins} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    {!hidden && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(facts).replaceAll("<", "\\u003c")} />
+    )}
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <Header path={page.path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Closing ask={ask} />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -6rem;
+    z-index: 20;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-action-ink);
+    border-radius: var(--radius-button);
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+</style>

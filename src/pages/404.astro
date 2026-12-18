@@ -1,0 +1,19 @@
+---
+import Opening from "../components/Opening.astro";
+import { name } from "../data/business.ts";
+import { pages } from "../data/pages.ts";
+import Page from "../layouts/Page.astro";
+
+const page = {
+  ...pages.home,
+  path: "/404",
+  title: `Page not found | ${name}`,
+  previewTitle: name,
+};
+---
+
+<Page page={page} hidden>
+  <Opening title="We can’t find that page.">
+    <a href="/" class="btn">Go to Home</a>
+  </Opening>
+</Page>
