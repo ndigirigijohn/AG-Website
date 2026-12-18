@@ -126,7 +126,7 @@ Each of sections 2 to 4 links to its part of Services. The thread runs through a
 
 - **Opening:** **What we make** / Find what you need, then WhatsApp us or call for a price.
 - **Jump links:** Knitting, Tailoring, Printing, Banners. They stay at the top while scrolling.
-- **The swatch book:** each item is a square with a zigzag-cut edge, like a fabric sample, with its name below. The photo shows the part that tells you what it is: a collar, a pocket, a pleat. Two across on a phone, four on a computer.
+- **The swatch book:** two photos per group, of what people ask for most. Each is a square with a zigzag-cut edge, like a fabric sample, with its name below, and shows the part that tells you what it is: a collar, a pocket. The group's other items follow as a plain list of names, so nothing we make is missing. Two swatches across on every screen.
 - **One link per group:** *WhatsApp us about knitting*, underlined like the links on Home. Black buttons are kept for the main Call and WhatsApp pair. The items themselves aren't links, so nobody leaves the site while they're still looking.
 
 | Group | Items |
@@ -232,11 +232,10 @@ Each photo is marked sample or real in one list. A live build stops if a sample 
 | **O2** | A phone showing a dust coat mock-up with a crest, held in one hand | Ordering, step 2 | 4:5 |
 | **O3** | The dust coat being sewn | Ordering, step 3 | 4:5 |
 | **O4** | Finished dust coats, folded, the crest showing on top | Ordering, step 4 | 4:5 |
-| **V1–V5** | Knitting swatches: school sweater rib, patterned sweater, marvin, leg warmer, knitted skirt | Services | 1:1 |
-| **V6–V11** | Tailoring swatches, each a telling detail: dust coat pocket, overall zip, raincoat seam, shirt buttons, skirt pleats, trouser pocket | Services | 1:1 |
-| **V12–V14** | An embroidered logo on a uniform, a branded T-shirt, a branded flask | Services | 1:1 |
-| **V15–V17** | Banner corner, stickers, window graphic | Services | 1:1 |
-| **V18** | Staff uniform swatch: a tunic's contrast collar and piping | Services | 1:1 |
+| **V1, V3** | Knitting swatches: school sweater rib, marvin | Services | 1:1 |
+| **V18, V6** | Tailoring swatches, each a telling detail: a staff tunic's contrast collar and piping, a dust coat pocket | Services | 1:1 |
+| **V13, V12** | A branded T-shirt, an embroidered logo on a uniform | Services | 1:1 |
+| **V15, V16** | Banner corner, stickers | Services | 1:1 |
 | **W1–W3** | Finished work, one per group: a knitted sweater, a dust coat, a banner in place | Our work, Home | Mixed |
 | **W4–W6** | Finished work, one more per group: a cardigan, an overall, branded polos | Our work | Mixed |
 | **A1** | The floor, wide, with people working | About | 16:9 |
@@ -298,6 +297,7 @@ The sessions, progress and placeholders are in [tracker.md](tracker.md).
 | 2026-12-18 | Section 4 on Home is called "Printing and embroidery" | The thread embroiders there, and Services uses the same name |
 | 2026-12-18 | On Home, the embroidery photo sits beside the banner, instead of the banner running the full width | Embroidery is half of that section and had no photo. The thread runs out of the photo into the page, the whole printer shows, and the banner stays sharp on large screens |
 | 2026-12-18 | The stitched badge is the crest in the photos | The same crest then runs from the thread to the finished coats and sweater |
+| 2026-12-18 | Services has 8 photos, two per group, and lists its other items by name | Quicker to look through, and far fewer real photos to take. More can be added any time |
 | 2026-12-18 | On Services, one WhatsApp link per group instead of a link on every item | Tapping an item took people out of the site while they were still looking |
 | 2026-12-18 | Payment methods stay off the site | People here expect M-Pesa, so saying it tells them nothing. The paybill number comes from the owners with the agreed price |
 | 2026-12-18 | No analytics scripts | The messages show what came from the website, and pages stay light |
